@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel — Security & Scam Defense Overview</title>
+  <script src="http://localhost:7348/__tweaks__/iframe.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "@animatorkit/editor": "/node_modules/@animatorkit/editor/editor.js",
+      "animejs": "/node_modules/animejs/dist/modules/index.js",
+      "tweaks": "/node_modules/tweaks/dist/tweaks.js",
+      "tweaks/gui": "/node_modules/tweaks/dist/gui/index.js",
+      "tweaks/gui/bridge": "/node_modules/tweaks/dist/gui/bridge.js"
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --shell: #101519;
+      --card: rgba(21, 27, 32, 0.78);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6f8;
+      --muted: #8b98a5;
+      --cyan: #34d3e6;
+      --orange: #ff6b1a;
+      --amber: #ffb020;
+      --red: #ff3b30;
+      --green: #22c55e;
+      --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 70% 45% at 52% 48%, rgba(255, 115, 29, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 35% at 35% 0%, rgba(52, 211, 230, 0.11), transparent 60%),
+        #090c0f;
+      color: var(--text);
+      font-family: var(--font);
+      padding: 1.25rem;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-frame {
+      max-width: 1320px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(18, 24, 28, 0.94) 0%, rgba(12, 16, 20, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle top halftone matrix shimmer */
+    .app-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 110px;
+      background-image: radial-gradient(rgba(52, 211, 230, 0.22) 1px, transparent 1px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent);
+      pointer-events: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+    .brand-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ffffff, #94a3b8);
+      color: #0b0e11;
+      display: grid; place-items: center;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 0.3rem 0.35rem 0.3rem 0.85rem;
+      min-width: 250px;
+    }
+    .search-pill input {
+      flex: 1;
+      background: none;
+      border: 0;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+      outline: none;
+      min-width: 0;
+    }
+    .orb-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 0;
+      display: grid; place-items: center;
+      cursor: pointer;
+      color: #0b0e11;
+      background: radial-gradient(circle at 30% 30%, #7ef2ff, #1493a8);
+      box-shadow: 0 0 14px rgba(52, 211, 230, 0.45);
+      flex-shrink: 0;
+    }
+    .ghost-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      display: grid; place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .badge-dot {
+      position: absolute;
+      top: 7px; right: 8px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px var(--orange);
+    }
+    .mode-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .mode-chip.live {
+      border-color: rgba(255, 107, 26, 0.6);
+      background: rgba(255, 107, 26, 0.16);
+      color: #ffd4b8;
+    }
+
+    /* Body Layout: Left Rail + Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      position: relative;
+      z-index: 2;
+    }
+    .rail {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .rail-group { display: flex; flex-direction: column; gap: 0.55rem; align-items: center; }
+    .rail-btn {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .rail-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .rail-btn.active {
+      color: var(--cyan);
+      background: rgba(52, 211, 230, 0.12);
+      border-color: rgba(52, 211, 230, 0.28);
+      box-shadow: 0 0 18px rgba(52, 211, 230, 0.18);
+    }
+
+    .main { padding: 1.35rem 1.5rem 1.6rem; min-width: 0; }
+
+    /* Greeting + AI Copilot Row */
+    .hero-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .greeting { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .page-title { font-size: 1.75rem; font-weight: 400; letter-spacing: -0.03em; margin: 0; }
+
+    .copilot-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.45rem 0.55rem 0.45rem 0.55rem;
+      backdrop-filter: blur(14px);
+    }
+    .ai-orb {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a5f3fc, #06b6d4 55%, #0e7490);
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.65);
+      flex-shrink: 0;
+    }
+    .copilot-text { font-size: 0.78rem; line-height: 1.3; color: #dbe4ec; max-width: 210px; }
+    .copilot-text b { color: #fff; font-weight: 600; }
+
+    /* Quick Channel Launcher Bar */
+    .channel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      flex-wrap: wrap;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.22rem;
+      gap: 0.2rem;
+    }
+    .seg-tab {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-tab.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .live-input-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      max-width: 620px;
+      min-width: 240px;
+    }
+    .live-input-strip input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: 999px;
+      outline: none;
+    }
+    .live-input-strip input[type="text"]:focus { border-color: rgba(255, 107, 26, 0.65); }
+    .scan-cta {
+      background: linear-gradient(135deg, #ff7b1c, #ff4518);
+      color: #fff;
+      border: 0;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.54rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 90, 26, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Bento Grid */
+    .bento-top {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1.05fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .bento-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 1rem;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.95rem;
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #edf2f7;
+    }
+    .card-arrow { color: var(--muted); font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+
+    /* Card 1: Alerts by Scan Type (Segmented Glow Bars) */
+    .scan-rows { display: flex; flex-direction: column; gap: 0.8rem; }
+    .scan-row {
+      display: grid;
+      grid-template-columns: 95px 1fr 34px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.78rem;
+    }
+    .scan-name { color: #cbd5e1; display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+    .bar-segments { display: flex; align-items: center; gap: 3px; height: 14px; }
+    .seg-c { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ff3b30, #ff5e3a); box-shadow: 0 0 10px rgba(255, 59, 48, 0.35); }
+    .seg-h { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ff6b1a, #ff9f1c); }
+    .seg-m { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #fbbf24, #fef08a); }
+    .seg-l { height: 100%; border-radius: 3px; background: linear-gradient(90deg, rgba(52, 211, 230, 0.35), rgba(52, 211, 230, 0.08)); }
+    .scan-num { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.75rem; }
+    .legend-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .legend-row span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .ldot { width: 6px; height: 6px; border-radius: 50%; }
+
+    /* Card 2: Hero Orange Risk Gauge Card */
+    .score-card {
+      background: radial-gradient(circle at 75% 18%, #ffd166 0%, #ff7b1c 38%, #ff4d12 78%, #d9380c 100%);
+      border: 1px solid rgba(255, 196, 120, 0.45);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 255px;
+      transition: background 0.5s ease;
+    }
+    .score-card.safe-state {
+      background: radial-gradient(circle at 75% 18%, #6ee7b7 0%, #10b981 42%, #047857 85%, #065f46 100%);
+      border-color: rgba(110, 231, 183, 0.45);
+    }
+    .score-sub-leg {
+      display: flex;
+      gap: 0.9rem;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: -0.4rem;
+    }
+    .gauge-box {
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin-top: 0.4rem;
+    }
+    .gauge-box svg { width: 100%; max-width: 260px; height: auto; overflow: visible; }
+    .big-score {
+      position: absolute;
+      bottom: 8px;
+      font-size: 2.85rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Card 3: Priority Insights / Threat Feed */
+    .insights-card::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 55px;
+      background: radial-gradient(ellipse at 65% 100%, rgba(255, 123, 28, 0.38), transparent 70%);
+      pointer-events: none;
+    }
+    .insight-list { display: flex; flex-direction: column; gap: 0.55rem; position: relative; z-index: 1; }
+    .insight-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.52rem 0.65rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.77rem;
+      color: #dbe4ec;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .insight-item:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 123, 28, 0.35); }
+    .insight-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+      color: #ffb020;
+      font-size: 0.74rem;
+      flex-shrink: 0;
+    }
+
+    /* Card 4: Open vs Resolved / Live Signal Wave */
+    .range-pills { display: flex; gap: 0.25rem; }
+    .range-pill {
+      font: inherit;
+      font-size: 0.7rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .range-pill.active { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .chart-wrap { width: 100%; height: 145px; }
+
+    /* Card 5: Secrets / Threat Prioritization Funnel */
+    .funnel-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .funnel-stat {
+      border-left: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-left: 0.7rem;
+    }
+    .funnel-stat:first-child { border-left: 0; padding-left: 0; }
+    .funnel-stat b { display: block; font-size: 1.2rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .funnel-stat span { font-size: 0.72rem; color: var(--muted); }
+    .ribbon-wrap { width: 100%; height: 78px; }
+
+    svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):not([transform]) {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+    }
+    #dialNeedle {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+
+    @media (max-width: 1080px) {
+      .bento-top { grid-template-columns: 1fr 1fr; }
+      .bento-bottom { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .workspace { grid-template-columns: 1fr; }
+      .rail { flex-direction: row; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.6rem 1rem; }
+      .rail-group { flex-direction: row; }
+      .bento-top { grid-template-columns: 1fr; }
+      .funnel-cols { grid-template-columns: repeat(2, 1fr); }
+      .search-pill { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
+        </div>
+        <span>SENTINEL</span>
+      </div>
+      <div class="top-actions">
+        <div class="search-pill">
+          <input id="quickSearch" type="text" placeholder="Search threats, URLs, or 165 rules..." />
+          <button class="orb-btn" id="micBtn" title="Voice / Call Monitor">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          </button>
+        </div>
+        <button class="mode-chip" id="modeToggle">Demo Mode</button>
+        <button class="ghost-btn" title="Alerts">
+          <span class="badge-dot"></span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Icon Rail -->
+      <aside class="rail">
+        <div class="rail-group">
+          <button class="rail-btn active" title="Overview">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          </button>
+          <button class="rail-btn" title="Analytics">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          </button>
+          <button class="rail-btn" title="Live Call Monitor">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+          </button>
+          <button class="rail-btn" title="165 Advisories">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </button>
+        </div>
+        <div class="rail-group">
+          <button class="rail-btn" title="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.74 0-1.25.4-1.51 1z"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <div class="hero-header">
+          <div>
+            <div class="greeting">Real-Time Anti-Fraud Telemetry</div>
+            <h1 class="page-title">Security Overview</h1>
+          </div>
+          <div class="copilot-pill">
+            <div id="copilotOrb" class="ai-orb"></div>
+            <div class="copilot-text" id="copilotMsg"><b>AI Copilot:</b> Monitoring SMS, voice clips &amp; live calls.</div>
+            <button class="ghost-btn" id="quickDemoBtn" title="Run Next Scenario">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Channel & Input Bar -->
+        <div class="channel-bar">
+          <div class="seg-tabs" id="channelTabs">
+            <button class="seg-tab active" data-ch="sms">SMS / Text</button>
+            <button class="seg-tab" data-ch="audio">Voice Clip</button>
+            <button class="seg-tab" data-ch="live">Live Call</button>
+          </div>
+          <div class="live-input-strip">
+            <input id="scanInput" type="text" value="This is Officer Lin from NIA. Transfer 50,000 NTD deposit within 1 hour or face deportation." />
+            <button class="scan-cta" id="scanBtn">Scan Now</button>
+          </div>
+        </div>
+
+        <!-- Top Bento Row -->
+        <div class="bento-top">
+          <!-- Alerts by Scan Type -->
+          <section class="glass-card bento-item">
+            <div class="card-title-row">
+              <div class="card-title">Alerts by Channel</div>
+            </div>
+            <div class="scan-rows" id="channelBars">
+              <div class="scan-row">
+                <span class="scan-name">SMS / Phish</span>
+                <div class="bar-segments">
+                  <div class="seg-c" style="width:14%"></div>
+                  <div class="seg-h" style="width:22%"></div>
+                  <div class="seg-m" style="width:12%"></div>
+                  <div class="seg-l" style="width:10%"></div>
+                </div>
+                <span class="scan-num" id="cnt-sms">101</span>
+              </div>
+              <div class="scan-row">
+                <span class="scan-name">Live Calls</span>
+                <div class="bar-segments">
+                  <div class="seg-h" style="width:24%"></div>
+                  <div class="seg-m" style="width:52%"></div>
+                  <div class="seg-l" style="width:16%"></div>
+                </div>
+                <span class="scan-num" id="cnt-live">904</span>
+              </div>
+              <div class="scan-row">
+                <span class="scan-name">Voice Clips</span>
+                <div class="bar-segments">
+                  <div class="seg-c" style="width:10%"></div>
+                  <div class="seg-h" style="width:46%"></div>
+                  <div class="seg-l" style="width:32%"></div>
+                </div>
+                <span class="scan-num" id="cnt-audio">981</span>
+              </div>
+              <div class="scan-row">
+                <span class="scan-name">URL Links</span>
+                <div class="bar-segments">
+                  <div class="seg-m" style="width:22%"></div>
+                  <div class="seg-l" style="width:24%"></div>
+                </div>
+                <span class="scan-num" id="cnt-url">243</span>
+              </div>
+              <div class="scan-row">
+                <span class="scan-name">Bank Spoof</span>
+                <div class="bar-segments">
+                  <div class="seg-h" style="width:12%"></div>
+                  <div class="seg-m" style="width:18%"></div>
+                  <div class="seg-l" style="width:36%"></div>
+                </div>
+                <span class="scan-num" id="cnt-bank">292</span>
+              </div>
+            </div>
+            <div class="legend-row">
+              <span><i class="ldot" style="background:var(--red)"></i>Critical</span>
+              <span><i class="ldot" style="background:var(--orange)"></i>High</span>
+              <span><i class="ldot" style="background:var(--amber)"></i>Medium</span>
+              <span><i class="ldot" style="background:var(--cyan)"></i>Low</span>
+            </div>
+          </section>
+
+          <!-- Fiery Orange Risk Score Card -->
+          <section class="glass-card score-card bento-item" id="scoreCard">
+            <div class="card-title-row">
+              <div class="card-title" id="scoreCardTitle">Threat Risk Score</div>
+              <span class="card-arrow" id="verdictLabel" style="color:#fff;font-size:0.74rem;font-weight:600;">HIGH RISK</span>
+            </div>
+            <div class="score-sub-leg">
+              <span>● Current Scan</span>
+              <span style="opacity:0.75">● 65% Alert Threshold</span>
+            </div>
+            <div class="gauge-box">
+              <svg viewBox="0 0 240 135">
+                <path d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="24" stroke-dasharray="2 4"/>
+                <path id="dialArc" d="M 24 120 A 96 96 0 0 1 216 120" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="24"/>
+                <circle cx="120" cy="120" r="64" fill="rgba(255,255,255,0.14)"/>
+                <line id="dialNeedle" x1="120" y1="120" x2="120" y2="28" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="big-score" id="bigScore">65</div>
+            </div>
+          </section>
+
+          <!-- Priority Insights -->
+          <section class="glass-card insights-card bento-item">
+            <div class="card-title-row">
+              <div class="card-title">Priority Insights</div>
+              <span class="card-arrow">↗</span>
+            </div>
+            <div class="insight-list" id="insightList">
+              <div class="insight-item" data-sample="This is Officer Lin from NIA. Transfer 50,000 NTD deposit within 1 hour or face deportation.">
+                <span>NIA ARC impersonation &amp; wire demand</span>
+                <span class="insight-count">⚠ 89</span>
+              </div>
+              <div class="insight-item" data-sample="您好，這裡是誠品客服，誤設為12期扣款，請前往ATM解除分期設定。">
+                <span>誠品 ATM installment-cancellation scam</span>
+                <span class="insight-count">⚠ 92</span>
+              </div>
+              <div class="insight-item" data-sample="USPS: Your parcel is on hold. Pay $1.99 at usps-redelivery.top/track">
+                <span>Spoofed parcel delivery phishing URL</span>
+                <span class="insight-count">⚠ 84</span>
+              </div>
+              <div class="insight-item" data-sample="【玉山銀行通知】您尾號8821信用卡刷卡NT$1,250元，本簡訊不附帶任何連結。">
+                <span>Legitimate E.SUN Bank transaction SMS</span>
+                <span class="insight-count" style="color:var(--green)">✓ 07</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Bento Row -->
+        <div class="bento-bottom">
+          <!-- Open vs Resolved Area Chart -->
+          <section class="glass-card bento-item">
+            <div class="card-title-row">
+              <div class="card-title">Threats vs. Blocked</div>
+              <div class="range-pills">
+                <button class="range-pill">1y</button>
+                <button class="range-pill active">6m</button>
+                <button class="range-pill">3m</button>
+                <button class="range-pill">1m</button>
+              </div>
+            </div>
+            <svg class="chart-wrap" viewBox="0 0 420 140" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff7b1c" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ff7b1c" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M 10 95 Q 60 80, 110 68 T 210 78 T 310 88 T 410 56 L 410 125 L 10 125 Z" fill="url(#areaGrad)"/>
+              <path id="areaLine" d="M 10 95 Q 60 80, 110 68 T 210 78 T 310 88 T 410 56" fill="none" stroke="#ff7b1c" stroke-width="2.2"/>
+              <line x1="10" y1="122" x2="410" y2="122" stroke="#34d3e6" stroke-width="1.8" opacity="0.85"/>
+              <circle cx="145" cy="70" r="5" fill="#ff7b1c" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+            <div class="legend-row" style="margin-top:0.25rem;">
+              <span><i class="ldot" style="background:var(--orange)"></i>Flagged</span>
+              <span><i class="ldot" style="background:var(--cyan)"></i>Verified Safe</span>
+            </div>
+          </section>
+
+          <!-- Threat Prioritization Funnel -->
+          <section class="glass-card bento-item">
+            <div class="card-title-row">
+              <div class="card-title">Threat Prioritization</div>
+            </div>
+            <div class="funnel-cols">
+              <div class="funnel-stat"><b id="fAll">185</b><span>All Scanned</span></div>
+              <div class="funnel-stat"><b id="fSus">26</b><span>Suspicious</span></div>
+              <div class="funnel-stat"><b id="fHigh">16</b><span>High Risk</span></div>
+              <div class="funnel-stat"><b id="fBlock">5</b><span>Blocked Live</span></div>
+            </div>
+            <svg class="ribbon-wrap" viewBox="0 0 600 72" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ff7b1c"/>
+                  <stop offset="45%" stop-color="#ff5e1a"/>
+                  <stop offset="100%" stop-color="#ff7b1c" stop-opacity="0.12"/>
+                </linearGradient>
+              </defs>
+              <polygon id="funnelPoly" points="0,12 180,12 340,24 590,32 590,40 340,48 180,60 0,60" fill="url(#ribbonGrad)"/>
+            </svg>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import '@animatorkit/editor';
+    import { animate, createTimeline, cubicBezier, stagger, svg } from 'animejs';
+
+    const easeStudio = cubicBezier(0.16, 1, 0.3, 1);
+
+    const [dialArc] = svg.createDrawable('#dialArc');
+    const [areaLine] = svg.createDrawable('#areaLine');
+
+    // Entrance timeline
+    const introTl = createTimeline({ id: 'Solix overview entrance' });
+    introTl
+      .add('.topbar', {
+        id: 'Topbar slide',
+        y: { from: -12, to: 0 },
+        opacity: { from: 0, to: 1 },
+        duration: 500,
+        ease: easeStudio,
+      }, 0)
+      .add('.bento-item', {
+        id: 'Bento cards reveal',
+        y: { from: 18, to: 0 },
+        opacity: { from: 0, to: 1 },
+        delay: stagger(75),
+        duration: 600,
+        ease: easeStudio,
+      }, 100)
+      .add(areaLine, {
+        id: 'Area chart trace',
+        draw: ['0 0', '0 1'],
+        duration: 950,
+        ease: easeStudio,
+      }, 260)
+      .add('#channelBars .bar-segments > div', {
+        id: 'Channel bars grow',
+        scaleX: { from: 0, to: 1 },
+        delay: stagger(25),
+        duration: 650,
+        ease: easeStudio,
+      }, 280);
+    introTl.init();
+
+    // Ambient AI Copilot orb pulse
+    animate('#copilotOrb', {
+      id: 'Copilot orb pulse',
+      scale: { from: 0.94, to: 1.07 },
+      duration: 1600,
+      alternate: true,
+      loop: true,
+      ease: 'inOut(2)',
+    });
+
+    // Score & Gauge controller
+    let currentScore = 0;
+    const scoreProxy = {
+      get val() { return currentScore; },
+      set val(v) {
+        currentScore = v;
+        document.getElementById('bigScore').textContent = String(Math.round(v));
+      }
+    };
+
+    let activeScoreTl = null;
+    function setThreatScore(target) {
+      if (activeScoreTl) { activeScoreTl.pause(); activeScoreTl = null; }
+      const fromVal = currentScore;
+      const isScam = target >= 50;
+      const card = document.getElementById('scoreCard');
+      card.classList.toggle('safe-state', !isScam);
+      document.getElementById('verdictLabel').textContent = isScam ? 'HIGH RISK' : 'VERIFIED SAFE';
+
+      const angle = -90 + (target / 100) * 180;
+      const fromAngle = -90 + (fromVal / 100) * 180;
+
+      const tl = createTimeline({ id: 'Risk gauge update' });
+      tl
+        .add(scoreProxy, {
+          id: 'Score number count',
+          val: { from: fromVal, to: target },
+          duration: 850,
+          ease: easeStudio,
+        }, 0)
+        .add(dialArc, {
+          id: 'Dial arc sweep',
+          draw: [`0 ${fromVal / 100}`, `0 ${target / 100}`],
+          duration: 900,
+          ease: easeStudio,
+        }, 0)
+        .add('#dialNeedle', {
+          id: 'Dial needle swing',
+          rotate: { from: fromAngle, to: angle },
+          duration: 900,
+          ease: easeStudio,
+        }, 0);
+      tl.init();
+      activeScoreTl = tl;
+    }
+
+    function analyzeText(text) {
+      let score = 12;
+      if (/NIA|ARC|deportation|deposit|ATM|解除分期|usps|pay|transfer|warrant/i.test(text)) {
+        score = /誠品|ATM|解除分期/.test(text) ? 92 : 89;
+      } else if (/玉山銀行|不附帶任何連結/.test(text)) {
+        score = 7;
+      }
+      document.getElementById('copilotMsg').innerHTML = score >= 50
+        ? `<b>Alert:</b> High-risk scam pattern detected (${score}/100).`
+        : `<b>Verified:</b> Legitimate alert detected (${score}/100).`;
+      setThreatScore(score);
+    }
+
+    // Channel switching
+    document.querySelectorAll('#channelTabs .seg-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#channelTabs .seg-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const ch = tab.dataset.ch;
+        const inp = document.getElementById('scanInput');
+        if (ch === 'sms') inp.value = 'This is Officer Lin from NIA. Transfer 50,000 NTD deposit within 1 hour or face deportation.';
+        if (ch === 'audio') inp.value = '您好，這裡是誠品客服，誤設為12期扣款，請前往ATM解除分期設定。';
+        if (ch === 'live') inp.value = '【玉山銀行通知】您尾號8821信用卡刷卡NT$1,250元，本簡訊不附帶任何連結。';
+        analyzeText(inp.value);
+      });
+    });
+
+    document.getElementById('scanBtn').addEventListener('click', () => {
+      analyzeText(document.getElementById('scanInput').value);
+    });
+
+    document.querySelectorAll('#insightList .insight-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const text = item.dataset.sample;
+        document.getElementById('scanInput').value = text;
+        analyzeText(text);
+      });
+    });
+
+    document.getElementById('modeToggle').addEventListener('click', e => {
+      e.target.classList.toggle('live');
+      e.target.textContent = e.target.classList.contains('live') ? 'Live Mode' : 'Demo Mode';
+    });
+
+    // Initial score animation
+    setThreatScore(65);
+  </script>
+</body>
+</html>

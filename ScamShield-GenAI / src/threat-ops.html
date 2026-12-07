@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel — Threat Operations HUD</title>
+  <script src="http://localhost:7348/__tweaks__/iframe.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "@animatorkit/editor": "/node_modules/@animatorkit/editor/editor.js",
+      "animejs": "/node_modules/animejs/dist/modules/index.js",
+      "tweaks": "/node_modules/tweaks/dist/tweaks.js",
+      "tweaks/gui": "/node_modules/tweaks/dist/gui/index.js",
+      "tweaks/gui/bridge": "/node_modules/tweaks/dist/gui/bridge.js"
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050608;
+      --panel: #090b0f;
+      --panel-alt: #0d1016;
+      --border: rgba(255, 255, 255, 0.11);
+      --bracket: rgba(255, 255, 255, 0.65);
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --muted-light: #94a3b8;
+      --pink: #f43f8e;
+      --purple: #a855f7;
+      --lime: #a3e635;
+      --yellow: #facc15;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #030405;
+      color: var(--text);
+      font-family: var(--sans);
+      padding: 1rem;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hud-frame {
+      max-width: 1380px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Corner Bracket Utility */
+    .hud-box {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.9rem 1rem;
+      min-width: 0;
+    }
+    .hud-box::before,
+    .hud-box::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, var(--bracket) 1px, transparent 1px) 0 0,
+        linear-gradient(to bottom, var(--bracket) 1px, transparent 1px) 0 0,
+        linear-gradient(to left, var(--bracket) 1px, transparent 1px) 100% 0,
+        linear-gradient(to bottom, var(--bracket) 1px, transparent 1px) 100% 0,
+        linear-gradient(to right, var(--bracket) 1px, transparent 1px) 0 100%,
+        linear-gradient(to top, var(--bracket) 1px, transparent 1px) 0 100%,
+        linear-gradient(to left, var(--bracket) 1px, transparent 1px) 100% 100%,
+        linear-gradient(to top, var(--bracket) 1px, transparent 1px) 100% 100%;
+      background-repeat: no-repeat;
+      background-size: 7px 7px;
+    }
+
+    /* Top Telemetry Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: #07080b;
+      flex-wrap: wrap;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+    .top-stat {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .top-stat span { display: block; color: var(--muted); }
+    .top-stat b { color: var(--text); font-weight: 500; }
+    .top-stat b.pink { color: var(--pink); }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-tab {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted-light);
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      background: rgba(244, 63, 142, 0.14);
+      border-color: rgba(244, 63, 142, 0.45);
+      color: #fff;
+    }
+    .hud-search {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.65rem;
+      min-width: 220px;
+    }
+    .hud-search input {
+      background: none;
+      border: 0;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      outline: none;
+      width: 100%;
+    }
+    .scan-trigger {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      background: var(--pink);
+      color: #fff;
+      border: 0;
+      padding: 0.36rem 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Main 3-Column Tactical Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 295px 1fr 295px;
+      gap: 0.75rem;
+      padding: 0.75rem;
+    }
+    .col { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.7rem;
+    }
+    .box-title { font-size: 0.84rem; font-weight: 500; color: var(--text); }
+    .box-meta { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 0.5rem;
+    }
+    .kpi-label { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); text-transform: uppercase; margin-bottom: 0.15rem; }
+    .kpi-val { font-family: var(--mono); font-size: 1.05rem; font-weight: 600; display: flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      padding: 0.1rem 0.32rem;
+      font-weight: 600;
+    }
+    .pill.lime { background: rgba(163, 230, 53, 0.18); color: var(--lime); }
+    .pill.purple { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+    .pill.pink { background: rgba(244, 63, 142, 0.22); color: #fda4af; }
+
+    /* Dot-matrix Dumbbell Chart */
+    .big-ratio { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .big-ratio span { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+    .vector-rows { display: flex; flex-direction: column; gap: 0.45rem; }
+    .vector-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.64rem; color: var(--muted-light); }
+    .dot-track {
+      position: relative;
+      height: 14px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 8px 7px;
+      display: flex;
+      align-items: center;
+    }
+    .d-line { position: absolute; height: 1px; background: rgba(255, 255, 255, 0.35); }
+    .d-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; }
+    .d-dot.last { background: var(--lime); }
+    .d-dot.now { background: #fff; box-shadow: 0 0 8px #fff; }
+
+    /* Tick-bar Policy Coverage */
+    .policy-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+    .policy-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.64rem; color: var(--muted-light); margin-bottom: 0.22rem; }
+    .tick-bar { display: flex; gap: 2px; height: 9px; }
+    .tick-bar i { flex: 1; background: rgba(255, 255, 255, 0.1); }
+    .tick-bar i.on-p { background: var(--purple); }
+    .tick-bar i.on-pk { background: var(--pink); }
+
+    /* Center Threat Operations Map Stage */
+    .ops-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 55% 48%, rgba(244, 63, 142, 0.1), rgba(9, 11, 15, 0.98) 68%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1rem 1.15rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 410px;
+    }
+    .ops-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+    .live-tag { font-family: var(--mono); font-size: 0.64rem; color: var(--lime); letter-spacing: 0.08em; display: flex; align-items: center; gap: 0.4rem; }
+    .live-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); }
+    .ops-h1 { font-size: 1.65rem; font-weight: 400; letter-spacing: -0.02em; margin: 0.2rem 0 0.5rem; }
+    .ops-coords { font-family: var(--mono); font-size: 0.64rem; color: var(--muted); line-height: 1.5; }
+    .map-legend { font-family: var(--mono); font-size: 0.6rem; color: var(--muted); text-align: right; line-height: 1.7; }
+
+    .map-svg {
+      width: 100%;
+      height: 245px;
+      margin: 0.25rem 0;
+      display: block;
+    }
+
+    /* Live Interactive Scan Console Bar inside Center */
+    .live-console {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: rgba(5, 6, 8, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.6rem;
+      position: relative;
+      z-index: 2;
+    }
+    .live-console input {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      outline: none;
+    }
+    .verdict-chip {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      padding: 0.2rem 0.5rem;
+      background: rgba(244, 63, 142, 0.2);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 142, 0.45);
+      white-space: nowrap;
+    }
+    .verdict-chip.safe {
+      background: rgba(163, 230, 53, 0.16);
+      color: var(--lime);
+      border-color: rgba(163, 230, 53, 0.45);
+    }
+
+    /* Center Bottom 3 Mini Cards */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .mini-body {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 0.45rem;
+    }
+    .mini-ring { width: 48px; height: 48px; flex-shrink: 0; }
+    .mini-num { font-family: var(--mono); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .mini-sub { font-family: var(--mono); font-size: 0.58rem; color: var(--muted); text-transform: uppercase; margin-top: 0.15rem; }
+
+    /* Right Column: Severity, Feed, Defense Posture */
+    .sev-bar { display: flex; gap: 3px; height: 8px; margin: 0.35rem 0 0.7rem; }
+    .sev-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; font-family: var(--mono); }
+    .sev-counts span { font-size: 0.56rem; color: var(--muted); display: block; }
+    .sev-counts b { font-size: 0.9rem; font-weight: 600; }
+
+    .feed-list { display: flex; flex-direction: column; gap: 0.55rem; }
+    .feed-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .feed-row:hover { background: rgba(255, 255, 255, 0.04); }
+    .sev-tag {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.18rem 0;
+    }
+    .sev-tag.crit { background: rgba(244, 63, 142, 0.22); color: var(--pink); }
+    .sev-tag.high { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+    .sev-tag.med { background: rgba(163, 230, 53, 0.2); color: var(--lime); }
+    .sev-tag.low { background: rgba(148, 163, 184, 0.16); color: var(--muted-light); }
+    .feed-title { font-size: 0.74rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .feed-sub { font-family: var(--mono); font-size: 0.58rem; color: var(--muted); }
+    .feed-time { font-family: var(--mono); font-size: 0.58rem; color: var(--muted); }
+
+    /* Bottom Status Footer */
+    .statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 1.1rem;
+      border-top: 1px solid var(--border);
+      background: #07080b;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .status-group { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+    svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):not([transform]) {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .mini-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .mini-grid { grid-template-columns: 1fr; }
+      .hud-search { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-frame">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="top-left">
+        <div class="brand">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+          </svg>
+          <span>SENTINEL</span>
+        </div>
+        <div class="top-stat"><span>Hubs Online</span><b>5 OF 5</b></div>
+        <div class="top-stat"><span>Traffic</span><b class="pink">18.4 TB/H</b></div>
+        <div class="top-stat"><span>Sync UTC</span><b id="utcClock">14:32:08</b></div>
+      </div>
+
+      <div class="top-right">
+        <div class="nav-tabs" id="modeTabs">
+          <button class="nav-tab active" data-mode="overview">Overview</button>
+          <button class="nav-tab" data-mode="sms">SMS</button>
+          <button class="nav-tab" data-mode="voice">Voice Clip</button>
+          <button class="nav-tab" data-mode="live">Live Call</button>
+        </div>
+        <div class="hud-search">
+          <input id="quickInput" value="Officer Lin (NIA): Transfer 50,000 NTD deposit within 1 hour or face deportation." />
+        </div>
+        <button class="scan-trigger" id="runScanBtn">Scan</button>
+      </div>
+    </header>
+
+    <!-- 3-Column Grid -->
+    <div class="main-grid">
+      <!-- Left Column -->
+      <div class="col">
+        <section class="hud-box hud-anim">
+          <div class="box-head">
+            <span class="box-title">Threat Overview</span>
+            <span class="box-meta">Last 24 Hours</span>
+          </div>
+          <div class="kpi-grid">
+            <div>
+              <div class="kpi-label">Blocked Today</div>
+              <div class="kpi-val"><span id="kpiBlocked">1.28M</span><span class="pill lime">+12%</span></div>
+            </div>
+            <div>
+              <div class="kpi-label">Active Incidents</div>
+              <div class="kpi-val"><span id="kpiInc">38</span><span class="pill purple">+5</span></div>
+            </div>
+            <div>
+              <div class="kpi-label">Mean Response</div>
+              <div class="kpi-val"><span>380ms</span><span class="pill lime">-8%</span></div>
+            </div>
+            <div>
+              <div class="kpi-label">Channels Guarded</div>
+              <div class="kpi-val"><span>24,860</span><span class="pill lime">+1.2%</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="hud-box hud-anim">
+          <div class="box-head">
+            <span class="box-title">Attack Vectors</span>
+            <span class="box-meta">Vs Last Week</span>
+          </div>
+          <div class="big-ratio">2,764 <span>/ 154K</span> <span class="pill purple">1.8% FLAGGED</span></div>
+          <div class="vector-rows">
+            <div class="vector-row"><span>SMS Phish</span><div class="dot-track"><div class="d-line" style="left:28%;width:32%"></div><div class="d-dot last" style="left:28%"></div><div class="d-dot now" style="left:60%"></div></div></div>
+            <div class="vector-row"><span>Voice AI</span><div class="dot-track"><div class="d-line" style="left:45%;width:38%"></div><div class="d-dot last" style="left:45%"></div><div class="d-dot now" style="left:83%"></div></div></div>
+            <div class="vector-row"><span>Live Call</span><div class="dot-track"><div class="d-line" style="left:36%;width:30%"></div><div class="d-dot last" style="left:36%"></div><div class="d-dot now" style="left:66%"></div></div></div>
+            <div class="vector-row"><span>Bank Spoof</span><div class="dot-track"><div class="d-line" style="left:18%;width:32%"></div><div class="d-dot last" style="left:18%"></div><div class="d-dot now" style="left:50%"></div></div></div>
+            <div class="vector-row"><span>URL Trap</span><div class="dot-track"><div class="d-line" style="left:12%;width:14%"></div><div class="d-dot last" style="left:12%"></div><div class="d-dot now" style="left:26%"></div></div></div>
+          </div>
+        </section>
+
+        <section class="hud-box hud-anim">
+          <div class="box-head">
+            <span class="box-title">165 Policy Coverage</span>
+            <span class="box-meta">24K Checks, 7D</span>
+          </div>
+          <div class="big-ratio">23,088 <span>/ 24K</span> <span class="pill lime">96.2% PASSED</span></div>
+          <div class="policy-list" id="policyTicks"></div>
+        </section>
+      </div>
+
+      <!-- Center Column -->
+      <div class="col">
+        <div class="ops-stage hud-anim">
+          <div class="ops-top">
+            <div>
+              <div class="live-tag">GLOBAL, LIVE</div>
+              <h1 class="ops-h1">Threat Operations</h1>
+              <div class="ops-coords">
+                &lt;TPE-0912, HKG-2513&gt;<br>
+                &lt;SIN-4021, FRA-7730&gt;<br>
+                NODES 1,284 // REAL-TIME ASR
+              </div>
+            </div>
+            <div class="map-legend">
+              ATTACK ORIGIN <span style="color:var(--pink)">■</span><br>
+              THREAT LINK <span style="color:var(--purple)">■</span><br>
+              ACTIVE NODE <span style="color:#fff">■</span>
+            </div>
+          </div>
+
+          <svg class="map-svg" viewBox="0 0 640 250">
+            <defs>
+              <pattern id="dotMap" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.16)" />
+              </pattern>
+            </defs>
+            <!-- Stylized Continents Dot Silhouette -->
+            <path d="M55,65 L145,55 L170,105 L110,130 L75,115 Z M140,145 L185,155 L175,215 L145,210 Z M265,55 L345,45 L360,95 L285,105 Z M280,115 L345,115 L335,195 L295,190 Z M375,55 L525,50 L545,125 L435,135 L395,105 Z M495,155 L560,155 L555,205 L505,195 Z" fill="url(#dotMap)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Threat Arcs -->
+            <path class="arc-link" d="M 115 92 Q 210 30 310 75" fill="none" stroke="#f43f8e" stroke-width="1.4" opacity="0.8"/>
+            <path class="arc-link" d="M 310 75 Q 405 35 485 102" fill="none" stroke="#f43f8e" stroke-width="1.6" opacity="0.9"/>
+            <path class="arc-link" d="M 162 185 Q 250 115 310 75" fill="none" stroke="#a855f7" stroke-width="1.2" opacity="0.7"/>
+            <path class="arc-link" d="M 485 102 Q 520 140 532 180" fill="none" stroke="#f43f8e" stroke-width="1.4" opacity="0.8"/>
+            <path class="arc-link" d="M 455 128 Q 385 120 310 75" fill="none" stroke="#a855f7" stroke-width="1.1" opacity="0.65"/>
+
+            <!-- Hub Nodes -->
+            <g>
+              <rect x="82" y="82" width="66" height="16" fill="#f43f8e"/>
+              <text x="115" y="93" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8" font-weight="600">NEW YORK</text>
+              <rect x="275" y="64" width="72" height="16" fill="#f43f8e"/>
+              <text x="311" y="75" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8" font-weight="600">FRANKFURT</text>
+              <rect x="448" y="92" width="72" height="16" fill="#f43f8e"/>
+              <text x="484" y="103" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8" font-weight="600">HONG KONG</text>
+              <rect x="130" y="182" width="66" height="16" fill="#f43f8e"/>
+              <text x="163" y="193" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8" font-weight="600">SAO PAULO</text>
+              <rect x="502" y="176" width="56" height="16" fill="#f43f8e"/>
+              <text x="530" y="187" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8" font-weight="600">SYDNEY</text>
+            </g>
+          </svg>
+
+          <div class="live-console">
+            <span class="verdict-chip" id="liveVerdictChip">RISK 89 // SCAM</span>
+            <input id="liveVerdictRule" readonly value="165 Rule #4 &amp; NIA Advisory: Officers never demand wire deposits over phone/SMS." />
+          </div>
+        </div>
+
+        <div class="mini-grid">
+          <section class="hud-box hud-anim">
+            <div class="box-head">
+              <span class="box-meta">Scams Blocked</span>
+              <span class="pill pink">+18%</span>
+            </div>
+            <div class="mini-body">
+              <svg class="mini-ring" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5" stroke-dasharray="2 3"/>
+                <circle id="miniArc1" cx="30" cy="30" r="24" fill="none" stroke="#f43f8e" stroke-width="5" stroke-dasharray="2 3" transform="rotate(-90 30 30)"/>
+              </svg>
+              <div>
+                <div class="mini-num" id="miniBlocked">3,912</div>
+                <div class="mini-sub">Of 4,000 Tries</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="hud-box hud-anim">
+            <div class="box-head">
+              <span class="box-meta">Live Call Guard</span>
+              <span class="pill lime">+2.1%</span>
+            </div>
+            <div class="mini-body">
+              <svg class="mini-ring" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5" stroke-dasharray="2 3"/>
+                <circle id="miniArc2" cx="30" cy="30" r="24" fill="none" stroke="#a855f7" stroke-width="5" stroke-dasharray="2 3" transform="rotate(-90 30 30)"/>
+              </svg>
+              <div>
+                <div class="mini-num" id="miniCov">94.6%</div>
+                <div class="mini-sub">Of 1,240 Streams</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="hud-box hud-anim">
+            <div class="box-head">
+              <span class="box-meta">RAG Engine</span>
+              <span class="pill lime">ONLINE</span>
+            </div>
+            <div class="mini-body">
+              <svg class="mini-ring" viewBox="0 0 60 60">
+                <rect x="14" y="14" width="32" height="32" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="14" y1="25" x2="46" y2="25" stroke="#64748b" stroke-width="1.5"/>
+                <line x1="14" y1="35" x2="46" y2="35" stroke="#64748b" stroke-width="1.5"/>
+              </svg>
+              <div>
+                <div class="mini-num" style="font-size:0.88rem;">165 / NIA DB</div>
+                <div class="mini-sub">3 OF 3 NODES</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col">
+        <section class="hud-box hud-anim">
+          <div class="box-head">
+            <span class="box-title">Alert Severity</span>
+            <span class="box-meta">Last 24 Hours</span>
+          </div>
+          <div class="sev-bar">
+            <div style="flex:54;background:var(--pink)"></div>
+            <div style="flex:81;background:var(--lime)"></div>
+            <div style="flex:106;background:var(--yellow)"></div>
+            <div style="flex:59;background:var(--muted)"></div>
+          </div>
+          <div class="sev-counts">
+            <div><span>● CRIT</span><b>54</b></div>
+            <div><span>● HIGH</span><b>81</b></div>
+            <div><span>● MED</span><b>106</b></div>
+            <div><span>● LOW</span><b>59</b></div>
+          </div>
+        </section>
+
+        <section class="hud-box hud-anim">
+          <div class="box-head">
+            <span class="box-title">Live Incident Feed</span>
+            <span class="box-meta">Real Time</span>
+          </div>
+          <div class="feed-list" id="feedList">
+            <div class="feed-row" data-text="Officer Lin (NIA): Transfer 50,000 NTD deposit within 1 hour or face deportation.">
+              <span class="sev-tag crit">CRIT</span>
+              <div><div class="feed-title">NIA ARC deportation threat</div><div class="feed-sub">INC-4821 · Taipei</div></div>
+              <span class="feed-time">2 MIN</span>
+            </div>
+            <div class="feed-row" data-text="您好，這裡是誠品客服，誤設為12期扣款，請前往ATM解除分期設定。">
+              <span class="sev-tag high">HIGH</span>
+              <div><div class="feed-title">誠品 ATM installment scam</div><div class="feed-sub">INC-4820 · Voice ASR</div></div>
+              <span class="feed-time">9 MIN</span>
+            </div>
+            <div class="feed-row" data-text="USPS: Your parcel is on hold. Pay $1.99 at usps-redelivery.top/track">
+              <span class="sev-tag high">HIGH</span>
+              <div><div class="feed-title">Spoofed parcel phishing link</div><div class="feed-sub">INC-4817 · SMS</div></div>
+              <span class="feed-time">14 MIN</span>
+            </div>
+            <div class="feed-row" data-text="【玉山銀行通知】您尾號8821信用卡刷卡NT$1,250元，本簡訊不附帶任何連結。">
+              <span class="sev-tag med">SAFE</span>
+              <div><div class="feed-title">E.SUN Bank verified alert</div><div class="feed-sub">INC-4812 · SMS</div></div>
+              <span class="feed-time">26 MIN</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="hud-box hud-anim">
+          <div class="box-head">
+            <span class="box-title">Defense Posture</span>
+            <span class="box-meta">Score Over Time</span>
+          </div>
+          <div class="big-ratio" id="postureScore">87% <span class="pill lime">+3%</span> <span style="font-size:0.62rem;">OVERALL SCORE</span></div>
+          <svg viewBox="0 0 260 95" style="width:100%;height:95px;display:block;">
+            <line x1="0" y1="30" x2="260" y2="30" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3 3"/>
+            <path id="posturePath" d="M 5 55 L 25 48 L 45 78 L 65 56 L 85 52 L 105 42 L 125 26 L 145 45 L 165 48 L 185 38 L 205 18 L 225 44 L 245 35" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+            <path d="M 30 62 L 45 78 L 60 60" fill="none" stroke="#f43f8e" stroke-width="2"/>
+          </svg>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="statusbar">
+      <div class="status-group">
+        <span style="color:var(--lime)">● ALL SENSORS ONLINE</span>
+        <span>■ SYNC <span id="syncFoot">14:32:08</span> UTC</span>
+        <span>■ UPTIME 99.98%</span>
+        <span>■ LATENCY 24 MS</span>
+      </div>
+      <div class="status-group">
+        <span style="color:var(--pink)">■ 2 ALERTS PENDING</span>
+        <span>■ SENSORS 1,284 OF 1,290</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import '@animatorkit/editor';
+    import { animate, createTimeline, cubicBezier, stagger, svg } from 'animejs';
+
+    const easeHud = cubicBezier(0.16, 1, 0.3, 1);
+
+    // Populate vertical tick-bars for 165 Policy Coverage
+    const policies = [
+      { name: 'NIA / ARC Guard', val: '9,420 · 97.8%', filled: 26, cls: 'on-p' },
+      { name: 'SMS Phishing', val: '6,180 · 95.0%', filled: 24, cls: 'on-pk' },
+      { name: 'Voice Deepfake', val: '5,210 · 95.9%', filled: 25, cls: 'on-p' },
+      { name: 'ATM / Wire Fraud', val: '3,198 · 94.4%', filled: 23, cls: 'on-pk' },
+    ];
+    document.getElementById('policyTicks').innerHTML = policies.map(p => {
+      const ticks = Array.from({ length: 28 }, (_, i) => `<i class="${i < p.filled ? p.cls : ''}"></i>`).join('');
+      return `<div><div class="policy-head"><span>${p.name}</span><span>${p.val}</span></div><div class="tick-bar">${ticks}</div></div>`;
+    }).join('');
+
+    const arcDrawables = svg.createDrawable('.arc-link');
+    const [mini1] = svg.createDrawable('#miniArc1');
+    const [mini2] = svg.createDrawable('#miniArc2');
+    const [posturePath] = svg.createDrawable('#posturePath');
+
+    const hudTl = createTimeline({ id: 'Threat ops entrance' });
+    hudTl
+      .add('.hud-anim', {
+        id: 'HUD panels stagger',
+        y: { from: 12, to: 0 },
+        opacity: { from: 0, to: 1 },
+        delay: stagger(55),
+        duration: 500,
+        ease: easeHud,
+      }, 0)
+      .add(arcDrawables, {
+        id: 'Global threat arcs',
+        draw: ['0 0', '0 1'],
+        delay: stagger(90),
+        duration: 900,
+        ease: easeHud,
+      }, 150)
+      .add(mini1, {
+        id: 'Mini ring blocked',
+        draw: ['0 0', '0 0.88'],
+        duration: 850,
+        ease: easeHud,
+      }, 250)
+      .add(mini2, {
+        id: 'Mini ring coverage',
+        draw: ['0 0', '0 0.94'],
+        duration: 850,
+        ease: easeHud,
+      }, 300)
+      .add(posturePath, {
+        id: 'Posture waveform draw',
+        draw: ['0 0', '0 1'],
+        duration: 950,
+        ease: easeHud,
+      }, 280);
+    hudTl.init();
+
+    // Live clock
+    function updateClock() {
+      const t = new Date().toISOString().slice(11, 19);
+      document.getElementById('utcClock').textContent = t;
+      document.getElementById('syncFoot').textContent = t;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Interactive scan
+    function scanMessage(text) {
+      const isScam = /NIA|ARC|deportation|deposit|ATM|解除分期|usps|pay|transfer/i.test(text) && !/玉山銀行|不附帶任何連結/.test(text);
+      const score = isScam ? (/誠品|ATM/.test(text) ? 92 : 89) : 7;
+      const chip = document.getElementById('liveVerdictChip');
+      const rule = document.getElementById('liveVerdictRule');
+
+      chip.classList.toggle('safe', !isScam);
+      chip.textContent = isScam ? `RISK ${score} // SCAM` : `RISK ${score} // SAFE`;
+      rule.value = isScam
+        ? '165 Anti-Fraud Advisory: Do not wire deposits or operate ATMs per phone/SMS instructions.'
+        : 'FSC Standard §2.1: Legitimate bank alert with no external action links.';
+
+      animate('.ops-stage', {
+        id: 'Ops stage pulse',
+        borderColor: [
+          { to: isScam ? 'rgba(244,63,142,0.85)' : 'rgba(163,230,53,0.85)', duration: 150 },
+          { to: 'rgba(255,255,255,0.06)', duration: 550 },
+        ],
+        ease: easeHud,
+      });
+    }
+
+    document.getElementById('runScanBtn').addEventListener('click', () => {
+      scanMessage(document.getElementById('quickInput').value);
+    });
+
+    document.querySelectorAll('#feedList .feed-row').forEach(row => {
+      row.addEventListener('click', () => {
+        document.getElementById('quickInput').value = row.dataset.text;
+        scanMessage(row.dataset.text);
+      });
+    });
+
+    document.querySelectorAll('#modeTabs .nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#modeTabs .nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const m = tab.dataset.mode;
+        const inp = document.getElementById('quickInput');
+        if (m === 'sms') inp.value = 'USPS: Your parcel is on hold. Pay $1.99 at usps-redelivery.top/track';
+        if (m === 'voice') inp.value = '您好，這裡是誠品客服，誤設為12期扣款，請前往ATM解除分期設定。';
+        if (m === 'live') inp.value = 'Officer Lin (NIA): Transfer 50,000 NTD deposit within 1 hour or face deportation.';
+        if (m !== 'overview') scanMessage(inp.value);
+      });
+    });
+  </script>
+</body>
+</html>
+

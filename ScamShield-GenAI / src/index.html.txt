@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamShield-GenAI — Live Defense Console</title>
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111827; --surface: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --danger: #ef4444; --safe: #10b981;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 1.5rem; }
+    .topbar { max-width: 1200px; margin: 0 auto 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: var(--panel); padding: 0.9rem 1.25rem; border-radius: 12px; border: 1px solid var(--border); }
+    .conn { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .conn input[type="text"] { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.75rem; border-radius: 6px; width: 230px; }
+    .mode-pill { display: flex; align-items: center; gap: 0.4rem; background: var(--surface); padding: 0.4rem 0.75rem; border-radius: 999px; font-size: 0.82rem; cursor: pointer; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
+    .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; }
+    .chat-log { flex: 1; min-height: 260px; max-height: 360px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .bubble { background: var(--surface); padding: 0.65rem 0.9rem; border-radius: 10px; border-left: 3px solid var(--accent); font-size: 0.92rem; line-height: 1.45; opacity: 0; }
+    .bubble small { display: block; color: var(--muted); font-size: 0.72rem; margin-bottom: 0.2rem; }
+    .input-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    .input-row input { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.65rem 0.85rem; border-radius: 8px; }
+    button { background: var(--accent); color: #0b1120; font-weight: 700; border: none; padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; }
+    button.sec { background: var(--surface); color: var(--text); font-weight: 500; font-size: 0.8rem; }
+    .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .gauge-row { display: flex; align-items: center; gap: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8rem; margin: 0.25rem 0.25rem 0 0; opacity: 0; }
+    .badge.safe { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+    .rule-box, .reply-box { background: var(--bg); border-left: 3px solid var(--accent); padding: 0.75rem 0.9rem; border-radius: 8px; margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.45; opacity: 0; }
+    .reply-box { cursor: pointer; border-left-color: var(--safe); }
+    .reply-box:hover { background: #162033; }
+    #progress { height: 3px; width: 0%; background: var(--accent); border-radius: 2px; margin-top: 0.5rem; }
+    .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <strong>🛡️ ScamShield-GenAI</strong>
+      <span style="color:var(--muted);font-size:0.85rem;margin-left:0.5rem;">Bilingual Taiwan Anti-Fraud Defense Copilot</span>
+    </div>
+    <div class="conn">
+      <label class="mode-pill">
+        <input type="checkbox" id="mockToggle" checked />
+        <span>Offline Mock Mode</span>
+      </label>
+      <span id="statusDot" class="dot"></span>
+      <input type="text" id="apiBase" value="http://192.168.1.100:7860" placeholder="http://<AHMED_IP>:7860" />
+      <button class="sec" id="pingBtn">Test GPU Link</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Left: Multi-turn Conversation Simulator -->
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem;">
+        <span class="label" style="margin:0;">Multi-Turn Incoming Chat</span>
+        <button class="sec" id="clearBtn">Clear Chat</button>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <div id="progress"></div>
+      <div class="input-row">
+        <input id="turnInput" placeholder="Add next incoming message turn (EN or 繁體中文)..." />
+        <button id="sendTurnBtn">Send & Scan</button>
+      </div>
+      <div class="presets">
+        <button class="sec preset" data-turns='["This is Officer Lin from the National Immigration Agency (NIA). Your ARC has an abnormal entry record.","You must transfer a 50,000 NTD security deposit within 1 hour or face deportation."]'>Demo 1: NIA ARC Scam</button>
+        <button class="sec preset" data-turns='["您好，這裡是誠品網路書店客服，因為系統作業疏失，將您的訂單誤設為12期批發商扣款。","請您現在前往最近的ATM依照專員指示操作解除分期設定。"]'>Demo 2: 誠品解除分期詐騙</button>
+        <button class="sec preset" data-turns='["【玉山銀行通知】您尾號8821信用卡於2026/12/01刷卡消費NT$1,250元。如有疑問請撥打卡片背面客服專線查詢，本簡訊不附帶任何操作連結。"]'>Demo 3: 玉山銀行正常通知</button>
+      </div>
+    </div>
+
+    <!-- Right: Animated Threat & RAG Analysis -->
+    <div class="card">
+      <div class="gauge-row">
+        <svg width="104" height="104" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" stroke="#1e293b" stroke-width="10" fill="none" />
+          <circle id="gaugeArc" cx="55" cy="55" r="46" stroke="#10b981" stroke-width="10" fill="none"
+                  stroke-linecap="round" transform="rotate(-90 55 55)" />
+        </svg>
+        <div>
+          <div style="font-size:2.2rem;font-weight:800;"><span id="scoreVal">0</span><span style="font-size:1rem;color:var(--muted);">/100</span></div>
+          <div id="verdictText" style="font-weight:700;color:var(--muted);">Ready (Mock Mode Active)</div>
+          <div id="metaText" style="font-size:0.8rem;color:var(--muted);margin-top:0.2rem;">Click any Demo button below to test animations</div>
+        </div>
+      </div>
+
+      <div class="label">Psychological Manipulation Tactics</div>
+      <div id="tacticsList"></div>
+
+      <div class="label">Grounded Taiwan 165 / NIA / FSC Advisory</div>
+      <div id="citedRule" class="rule-box">Waiting for conversation...</div>
+
+      <div class="label">Safe Counter-Replies (Click to Copy)</div>
+      <div id="repliesList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { animate, stagger } from 'https://esm.sh/animejs@4.5.0';
+    import { createDrawable } from 'https://esm.sh/animejs@4.5.0/svg';
+
+    const [arc] = createDrawable('#gaugeArc');
+    arc.draw = '0 0';
+
+    let turns = [];
+    const mockToggle = document.getElementById('mockToggle');
+    const apiInput = document.getElementById('apiBase');
+    apiInput.value = localStorage.getItem('scamshield_api') || apiInput.value;
+    apiInput.addEventListener('change', () => localStorage.setItem('scamshield_api', apiInput.value.trim()));
+
+    // Simulated backend so you can design & test UI animations in your dorm without Ahmed's GPU
+    async function mockAnalyze(chatTurns) {
+      await new Promise(r => setTimeout(r, 450));
+      const joined = chatTurns.join(' ');
+      if (/NIA|ARC|deportation|deposit/i.test(joined)) {
+        return {
+          latency_ms: 412.4,
+          verdict: {
+            is_scam: true,
+            risk_score: chatTurns.length > 1 ? 89 : 54,
+            psychological_tactics: ['Authority Impersonation', 'Artificial Urgency', 'Deportation Fear'],
+            cited_rule: '165 Anti-Fraud Rule #4 & NIA Advisory: Immigration officers never demand wire deposits or threaten deportation over phone/SMS.',
+            safe_replies: [
+              'I am hanging up and verifying my ARC status directly with the NIA (165) and my university OIA.',
+              'Official agencies never request deposits over the phone. I will visit an NIA service center in person.'
+            ]
+          }
+        };
+      }
+      if (/誠品|ATM|解除分期|扣款/.test(joined)) {
+        return {
+          latency_ms: 389.0,
+          verdict: {
+            is_scam: true,
+            risk_score: 92,
+            psychological_tactics: ['ATM Manipulation', 'Financial Loss Fear', 'Artificial Urgency'],
+            cited_rule: '165反詐騙第1條及金管會規定：電商與書店絕不會要求民眾操作ATM或網銀解除分期設定。',
+            safe_replies: [
+              'ATM沒有解除分期設定的功能，我將掛斷電話並撥打165反詐騙專線查證。',
+              '我會自行透過官網或實體門市查詢訂單，不會依電話指示操作轉帳。'
+            ]
+          }
+        };
+      }
+      return {
+        latency_ms: 340.8,
+        verdict: {
+          is_scam: false,
+          risk_score: 7,
+          psychological_tactics: ['Benign Transaction Alert', 'Anti-Phishing Disclaimer Present'],
+          cited_rule: '金管會信用卡消費通知標準範本 §2.1：不含任何外部操作連結，僅提供卡片背面客服專線。',
+          safe_replies: [
+            '無需回覆 — 此為正常銀行刷卡消費通知簡訊。',
+            '若非本人消費，請自行撥打信用卡背面官方客服電話核對。'
+          ]
+        }
+      };
+    }
+
+    document.getElementById('pingBtn').addEventListener('click', async () => {
+      const dot = document.getElementById('statusDot');
+      try {
+        const r = await fetch(`${apiInput.value.trim()}/health`);
+        const j = await r.json();
+        dot.style.background = '#10b981';
+        mockToggle.checked = false;
+        document.getElementById('metaText').textContent = `Live GPU Connected: ${j.gpu}`;
+      } catch {
+        dot.style.background = '#ef4444';
+        document.getElementById('metaText').textContent = 'GPU offline — keep Offline Mock Mode checked';
+      }
+    });
+
+    function renderTurns() {
+      const log = document.getElementById('chatLog');
+      log.innerHTML = turns.map((t, i) => `<div class="bubble"><small>Turn ${i + 1}</small>${t}</div>`).join('');
+      animate('#chatLog .bubble', { translateY: [10, 0], opacity: [0, 1], delay: stagger(50), duration: 350, ease: 'outExpo' });
+    }
+
+    async function runScan() {
+      if (!turns.length) return;
+      const bar = animate('#progress', { width: ['0%', '90%'], duration: 1500, ease: 'outQuad' });
+      try {
+        let data;
+        if (mockToggle.checked) {
+          data = await mockAnalyze(turns);
+        } else {
+          const res = await fetch(`${apiInput.value.trim()}/analyze`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ turns })
+          });
+          data = await res.json();
+        }
+        bar.pause();
+        animate('#progress', { width: '100%', duration: 200 });
+
+        const v = data.verdict;
+        const color = v.is_scam ? '#ef4444' : '#10b981';
+        document.getElementById('gaugeArc').setAttribute('stroke', color);
+        document.getElementById('verdictText').textContent = v.is_scam ? '🚨 SCAM DETECTED' : '✅ LEGITIMATE';
+        document.getElementById('verdictText').style.color = color;
+        document.getElementById('metaText').textContent = `${mockToggle.checked ? '[Mock]' : '[Live GPU]'} Latency: ${data.latency_ms} ms`;
+
+        const counter = { n: 0 };
+        animate(counter, {
+          n: v.risk_score,
+          round: 1,
+          duration: 800,
+          ease: 'outExpo',
+          onUpdate: () => { document.getElementById('scoreVal').textContent = counter.val; }
+        });
+        animate(arc, { draw: `0 ${v.risk_score / 100}`, duration: 850, ease: 'outExpo' });
+
+        const tBox = document.getElementById('tacticsList');
+        tBox.innerHTML = (v.psychological_tactics || []).map(t => `<span class="badge ${v.is_scam ? '' : 'safe'}">${t}</span>`).join('');
+        animate('#tacticsList .badge', { scale: [0.85, 1], opacity: [0, 1], delay: stagger(65), duration: 400, ease: 'outBack' });
+
+        const rBox = document.getElementById('citedRule');
+        rBox.textContent = v.cited_rule;
+        rBox.style.borderLeftColor = color;
+        animate(rBox, { translateX: [-12, 0], opacity: [0, 1], duration: 450, ease: 'outExpo' });
+
+        const repBox = document.getElementById('repliesList');
+        repBox.innerHTML = (v.safe_replies || []).map(r => `<div class="reply-box" onclick="navigator.clipboard.writeText(this.innerText)">💬 ${r}</div>`).join('');
+        animate('#repliesList .reply-box', { translateY: [12, 0], opacity: [0, 1], delay: stagger(90, { start: 120 }), duration: 450, ease: 'outExpo' });
+      } catch (e) {
+        bar.pause();
+        document.getElementById('verdictText').textContent = 'Connection Error (enable Mock Mode)';
+      }
+    }
+
+    document.getElementById('sendTurnBtn').addEventListener('click', () => {
+      const inp = document.getElementById('turnInput');
+      if (!inp.value.trim()) return;
+      turns.push(inp.value.trim());
+      inp.value = '';
+      renderTurns();
+      runScan();
+    });
+
+    document.getElementById('turnInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('sendTurnBtn').click();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      turns = [];
+      renderTurns();
+      arc.draw = '0 0';
+      document.getElementById('scoreVal').textContent = '0';
+      document.getElementById('verdictText').textContent = 'Ready';
+    });
+
+    document.querySelectorAll('.preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        turns = JSON.parse(btn.dataset.turns);
+        renderTurns();
+        runScan();
+      });
+    });
+  </script>
+</body>
+</html>

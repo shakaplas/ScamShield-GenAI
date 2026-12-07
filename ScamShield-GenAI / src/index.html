@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Shield – Scam Detection</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6E6E6;--card:#fff;--soft:#F1F1F1;--dial:#D7D7D7;--ink:#0D0D0D;--mute:#7C7C7C;--line:#DADADA;--hot:#FF4A1C;--warn:#E8A317;--safe:#0D0D0D}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.4 Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden}
+.wrap{max-width:1380px;height:100dvh;margin:0 auto;padding:14px 20px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo i{width:11px;height:11px;background:var(--hot);border-radius:3px;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.35}}
+.pillnav{display:inline-flex;background:var(--ink);border-radius:999px;padding:3px}
+.pillnav button{font:inherit;font-size:13px;font-weight:500;color:#9a9a9a;background:none;border:0;padding:7px 15px;border-radius:999px;cursor:pointer}
+.pillnav button[aria-selected=true]{background:#fff;color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.acc:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.set{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+.set input{font:inherit;font-size:12.5px;padding:7px 12px;border:0;border-radius:999px;background:#fff;color:var(--ink);width:220px;max-width:100%}
+.mode{font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.mode.on{background:var(--hot)}.note{color:var(--mute);font-size:12.5px}
+#errb{display:none;background:#FFE3DA;color:#B02A0A;padding:8px 12px;border-radius:12px;font-size:12.5px;flex-shrink:0}
+.view{display:none;flex:1;min-height:0}.view.on{display:flex;flex-direction:column}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.col-left{display:flex;flex-direction:column;gap:10px;min-height:0}
+.col-right{display:grid;grid-template-rows:auto auto 1fr;gap:10px;min-height:0}
+.hero{flex:1;min-height:0;background:#fff;border-radius:24px;padding:16px 20px;display:flex;flex-direction:column}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.sq{width:8px;height:8px;background:var(--mute);border-radius:2px}.sq.live{background:var(--hot);animation:bl 1.4s infinite}
+h2.hl{font-size:28px;font-weight:400;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.08}
+.chip{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:500}
+textarea{width:100%;font:inherit;font-size:13.5px;padding:10px 13px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);resize:none;height:66px}
+.row{display:flex;gap:8px;margin:8px 0 10px;align-items:center;flex-wrap:wrap}
+.row input[type=file]{font:inherit;font-size:12.5px;max-width:100%}
+.btn{font:inherit;font-weight:600;font-size:13px;padding:8px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.stream{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:4px}
+.msg{padding:9px 13px;border-radius:14px;background:var(--soft);max-width:96%;font-size:13.5px}
+.msg small{display:block;color:var(--mute);font-size:11px}.msg.flag{background:#FFE6DE}
+mark{background:none;color:var(--hot);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--soft)}
+.stats b{font-size:26px;font-weight:300;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05}.stats span{display:block;font-size:11.5px;color:var(--mute)}
+#strip{display:flex;gap:2px;height:20px;flex-shrink:0}
+#strip i{flex:1;background:#CFCFCF;border-radius:2px;transition:background .35s}
+.tl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:-4px;flex-shrink:0}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0}
+.acc{background:#fff;border-radius:18px;padding:12px 14px;cursor:pointer;transition:background .35s,color .35s}
+.acc .ar{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:500;letter-spacing:-.02em}
+.acc small{display:block;font-size:11.5px;opacity:.6;margin-top:2px}
+.pl{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1;flex-shrink:0}
+.acc.on{background:var(--ink);color:#fff}.acc.on .pl{background:#fff;color:var(--ink)}.acc.on.hot{background:var(--hot)}.acc.on.hot .pl{background:var(--ink);color:#fff}
+.acts{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}.acc.on .acts{display:flex}
+.op{font:inherit;font-size:11.5px;font-weight:500;color:#fff;background:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 10px;cursor:pointer}
+.trace{background:var(--soft);border-radius:24px;padding:14px 18px}
+#wave{width:100%;height:88px;display:block}
+.bigrow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:4px 0 8px;flex-wrap:wrap}
+.big{font-size:70px;font-weight:200;letter-spacing:-.055em;line-height:.95;font-variant-numeric:tabular-nums}.big small{font-size:38px;letter-spacing:-.03em}
+.flagbtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12.5px;font-weight:500;background:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.flagbtn svg{width:13px;height:13px;fill:var(--hot)}
+.leg{display:flex;gap:14px;font-size:11.5px;color:var(--mute);flex-wrap:wrap}.leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.dials{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dial{background:var(--dial);border-radius:20px;padding:10px 6px;text-align:center}.dial svg{width:76px;height:76px}.dl{font-size:11.5px;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log{background:var(--ink);color:#fff;border-radius:24px;padding:14px 18px;display:flex;flex-direction:column;min-height:0}
+.log-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.log h3{margin:0;font-weight:400;font-size:20px;letter-spacing:-.03em}.log .s{font-size:11.5px;color:#999}
+.lg{display:flex;gap:14px;margin:8px 0;font-size:12px;flex-wrap:wrap}.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+#logl{flex:1;overflow-y:auto;min-height:0}
+.lr{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #2a2a2a;font-size:12.5px}.lr span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr b{font-weight:600}
+#v-perf,#v-pipe,#v-hist{overflow-y:auto;padding-right:4px}
+.card{background:#fff;border-radius:28px;padding:22px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.ch h2{margin:0;font-size:22px;font-weight:400;letter-spacing:-.03em}.tag{font-size:12px;color:var(--hot);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.kpi b{font-size:54px;font-weight:200;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.1}.kpi span{display:block;color:var(--mute);font-size:13px}
+.sig{margin-bottom:14px}.sig .r{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}.sig .v{color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:4px}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:13px;align-items:center;text-align:center}
+.cm .c{padding:24px 8px;border-radius:18px;font-size:30px;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cm .ok{background:var(--ink);color:#fff}.cm .no{background:#FFE6DE;color:var(--hot)}.cm .l{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500;font-size:13px}
+.sc{display:inline-block;min-width:40px;text-align:center;padding:2px 9px;border-radius:999px;font-weight:600;font-size:13px;color:#fff}
+.flow{overflow-x:auto}.flow svg{min-width:760px;width:100%}
+.flow .e{stroke:var(--hot);stroke-width:2;fill:none;stroke-dasharray:6 6;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-12}}
+.flow .n{fill:var(--soft);stroke:none}.flow .a{fill:var(--ink)}.flow .hot{fill:var(--hot)}
+.flow text{fill:var(--ink);font:600 13px Manrope,sans-serif}.flow .w{fill:#fff}.flow .s{font-weight:400;font-size:11.5px;fill:var(--mute)}.flow .w.s{fill:#ddd}
+svg :is(path,line,polyline,polygon,rect,circle,ellipse,text,image,use):not([transform]){transform-box:fill-box;transform-origin:50% 50%}
+@media(max-width:860px){html,body{height:auto;overflow:auto}.wrap{height:auto;padding:14px}.cols{grid-template-columns:1fr}#tabs{grid-template-columns:1fr}.dials{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.big{font-size:64px}h2.hl{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo"><i></i></div>Scam Shield</div>
+ <nav class="pillnav" id="nav">
+  <button data-v="detect" aria-selected="true">Detect</button><button data-v="perf" aria-selected="false">Performance</button><button data-v="pipe" aria-selected="false">Pipeline</button><button data-v="hist" aria-selected="false">History</button>
+ </nav>
+</header>
+<div id="errb"></div>
+<div class="set"><button class="mode" id="mode">Demo mode</button><input id="api" value="http://localhost:8000" aria-label="Model server URL" spellcheck="false"><span class="note" id="modeNote">Sample data. Switch to Live to call your model server.</span></div>
+
+<div class="view on" id="v-detect"><div class="cols">
+ <div class="col-left">
+  <div id="tabs">
+   <div class="acc on" data-c="sms" tabindex="0"><div class="ar"><span>SMS</span><i class="pl">+</i></div><small>Text messages</small><div class="acts"><button class="op">Acknowledge +</button><button class="op">Block +</button></div></div>
+   <div class="acc" data-c="audio" tabindex="0"><div class="ar"><span>Audio clip</span><i class="pl">+</i></div><small>Recordings</small><div class="acts"><button class="op">Acknowledge +</button><button class="op">Block +</button></div></div>
+   <div class="acc" data-c="live" tabindex="0"><div class="ar"><span>Live call</span><i class="pl">+</i></div><small>Real-time</small><div class="acts"><button class="op">Acknowledge +</button><button class="op">Call back +</button></div></div>
+  </div>
+  <section class="hero">
+   <div class="hero-top">
+    <div class="meta"><span class="sq" id="dot"></span><span id="clock">09:41</span> · <span id="status">Idle</span></div>
+    <span class="chip" id="title">SMS</span>
+   </div>
+   <h2 class="hl" id="verdict">Ready to analyse</h2>
+   <div id="inp"></div>
+   <div class="stream" id="stream" aria-live="polite"></div>
+   <div class="stats"><div><b id="st-flags">0</b><span>phrases flagged</span></div><div><b id="st-lat">–</b><span>ms latency</span></div><div><b id="st-conf">0</b><span>% confidence</span></div></div>
+  </section>
+  <div id="strip" aria-hidden="true"></div>
+  <div class="tl"><span>Start</span><span>Analysis timeline</span><span>Now</span></div>
+ </div>
+ <div class="col-right">
+  <section class="trace">
+   <canvas id="wave" aria-hidden="true"></canvas>
+   <div class="bigrow"><div class="big"><span id="score">0</span><small>%</small></div><button class="flagbtn" id="replay"><svg viewBox="0 0 14 14"><path d="M2 1h1.5v12H2zM4 2h8l-2 3 2 3H4z"/></svg>Replay analysis</button></div>
+   <div class="leg"><span><i style="background:var(--hot)"></i>Flagged</span><span><i style="background:var(--ink)"></i>Analysed</span><span><i style="background:#BDBDBD"></i>Pending</span></div>
+  </section>
+  <div class="dials" id="dials"></div>
+  <section class="log"><div class="log-head"><h3>Detection log</h3><div class="s">Recent activity</div></div><div class="lg" id="logn"></div><div id="logl"></div></section>
+ </div>
+</div></div>
+
+<div class="view" id="v-perf">
+ <div class="ch"><h2>Model performance</h2><span class="tag" id="mtag"></span></div>
+ <div class="kpis card" id="kpis"></div>
+ <div class="cols"><section class="card"><div class="ch"><h2>F1 by channel</h2></div><div id="chf"></div></section>
+ <section class="card"><div class="ch"><h2>Confusion matrix</h2></div><div class="cm" id="cm"></div></section></div>
+</div>
+
+<div class="view" id="v-pipe"><section class="card"><div class="ch"><h2>Detection pipeline</h2></div>
+ <div class="flow"><svg viewBox="0 0 900 300" role="img" aria-label="Pipeline diagram">
+  <g class="n"><rect x="10" y="30" width="130" height="50" rx="16"/><rect x="10" y="125" width="130" height="50" rx="16"/><rect x="10" y="220" width="130" height="50" rx="16"/><rect x="215" y="30" width="150" height="50" rx="16"/><rect x="215" y="125" width="150" height="50" rx="16"/><rect x="215" y="220" width="150" height="50" rx="16"/></g>
+  <rect class="a" x="440" y="125" width="150" height="50" rx="16"/><rect class="a" x="665" y="125" width="110" height="50" rx="16"/><rect class="hot" x="800" y="125" width="90" height="50" rx="16"/>
+  <path class="e" d="M140 55H215M140 150H215M140 245H215M365 55H402V150H440M365 150H440M365 245H402V150H440M590 150H665M775 150H800"/>
+  <text x="75" y="60" text-anchor="middle">SMS text</text><text x="75" y="155" text-anchor="middle">Audio clip</text><text x="75" y="250" text-anchor="middle">Live call</text>
+  <text x="290" y="52" text-anchor="middle">Text cleaning</text><text class="s" x="290" y="68" text-anchor="middle">tokenise, URLs</text>
+  <text x="290" y="147" text-anchor="middle">Speech-to-text</text><text class="s" x="290" y="163" text-anchor="middle">transcribe audio</text>
+  <text class="w" x="515" y="147" text-anchor="middle">Scam classifier</text><text class="w s" x="515" y="163" text-anchor="middle">GPU inference</text>
+  <text x="720" y="155" text-anchor="middle">Risk score</text><text class="w" x="845" y="155" text-anchor="middle">Alert</text>
+  <text x="290" y="242" text-anchor="middle">Streaming chunks</text><text class="s" x="290" y="258" text-anchor="middle">2–3 s windows</text></svg></div>
+ <p class="note">Edit the box labels in the HTML to match your actual architecture.</p></section></div>
+
+<div class="view" id="v-hist"><section class="card"><div class="ch"><h2>Recent detections</h2></div>
+ <div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Channel</th><th>Content</th><th>Risk</th><th>Verdict</th></tr></thead><tbody id="hb"></tbody></table></div></section></div>
+</div>
+
+<script>
+function showErr(m){var e=document.getElementById('errb');if(e){e.style.display='block';e.textContent='Error: '+m}}
+window.addEventListener('error',function(ev){showErr(ev.message)});
+window.addEventListener('unhandledrejection',function(ev){showErr(String(ev.reason))});
+</script>
+<script type="module">
+import { animate, createTimeline, cubicBezier, stagger } from 'https://cdn.jsdelivr.net/npm/animejs@5.0.0/+esm';
+
+const SIGS=['Impersonation','Urgency','Money or code ask','Link reputation'];
+const $=id=>document.getElementById(id),Q=s=>document.querySelectorAll(s);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const easeOut=cubicBezier(.2,.8,.2,1);
+
+let live=false,ch='sms',timers=[],raf,amps=[],prog=0,ws=null,total=1,hotSteps=[],lat=0,tick=0;
+let activeRiskTl=null,activePerfTl=null;
+let curScore=0;
+const scoreProxy={get val(){return curScore},set val(v){curScore=v;$('score').textContent=String(Math.round(v))}};
+const dialVals=[0,0,0,0];
+const dialProxies=SIGS.map((_,i)=>({
+  get val(){return dialVals[i]},
+  set val(v){
+    dialVals[i]=v;
+    const r=Math.round(v);
+    const e=$('r'+i);
+    if(e){e.style.strokeDashoffset=String(100-r);e.style.stroke=`var(${col(r)})`}
+    const t=$('v'+i);
+    if(t)t.textContent=String(r);
+  }
+}));
+
+const CH={sms:'SMS',audio:'Audio clip',live:'Live call'};
+let hist=[{time:'09:41',channel:'SMS',text:'Parcel on hold, pay fee...',score:91},{time:'09:12',channel:'Audio',text:'Tax department warrant voicemail',score:94},{time:'08:57',channel:'Live',text:'Bank fraud team asking for OTP',score:88},{time:'08:30',channel:'SMS',text:'Running late, see you at 6?',score:4},{time:'08:05',channel:'SMS',text:'Your OTP for login is 482910',score:12}];
+const demoMetrics={precision:.962,recall:.941,f1:.951,fpr:.018,channels:{sms:.97,audio:.93,live:.9},confusion:{tp:1812,fn:114,fp:37,tn:2037}};
+const col=r=>r>=65?'--hot':r>=35?'--warn':'--safe';
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const RX=[/\b(officer|bank|usps|irs|tax|support|fraud team|amazon|police)\b/gi,/\b(urgent|immediately|within \d+ ?\w+|today|now|hang up|warrant|arrest|suspend\w*|final notice)\b/gi,/\b(gift cards?|pay\w*|fees?|wire|transfer|code|otp|password|bitcoin|safe account)\b/gi,/(https?:\/\/\S+|\b[\w-]+\.(top|xyz|click|info|vip)\S*)/gi];
+function heur(t){const sig=RX.map(r=>{const m=t.match(r);return m?Math.min(98,40+m.length*28):5});return{sig,score:Math.min(98,Math.round(Math.max(...sig)*.6+sig.reduce((a,b)=>a+b)/4*.5))}}
+function mark(t,flags){let h=esc(t);flags.forEach(f=>{h=h.replace(esc(f),m=>`<mark>${m}</mark>`)});return h}
+function sentenceSteps(text){const parts=text.trim().replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(Boolean);let acc='';
+ return parts.map(p=>{acc+=p+' ';const h=heur(acc);let html=esc(p);RX.forEach(r=>{html=html.replace(r,m=>`<mark>${m}</mark>`)});return{t:html,s:h.sig,r:h.score}})}
+const SCEN={audio:[{t:'This is <mark>Officer Davis</mark> from the tax department.',s:[70,10,5,35],r:30},{t:'A <mark>warrant has been issued</mark> in your name.',s:[78,82,10,40],r:62},{t:'To avoid arrest, <mark>pay today with gift cards</mark>.',s:[84,90,96,52],r:94}],
+live:[{t:'Hi, this is Mark from your <mark>bank\'s fraud team</mark>.',s:[60,15,5,30],r:28},{t:'<mark>Don\'t hang up</mark>, someone is accessing your account.',s:[66,84,12,34],r:55},{t:'Please <mark>read me the code</mark> we just texted you.',s:[72,86,70,44],r:78},{t:'Then <mark>move your savings to a safe account</mark>.',s:[80,90,97,60],r:95}]};
+
+$('dials').innerHTML=SIGS.map((n,i)=>`<div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#9c9c9c" stroke-width="7" stroke-dasharray="1.4 7.1"/><circle id="r${i}" cx="60" cy="60" r="44" fill="none" stroke="#0D0D0D" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="33" fill="#0D0D0D"/><text id="v${i}" x="60" y="66" text-anchor="middle" fill="#fff" font-size="17" font-weight="500">0</text></svg><div class="dl">${n}</div></div>`).join('');
+const N=56;$('strip').innerHTML='<i></i>'.repeat(N);
+function stripTo(frac,hot){const to=Math.round(frac*N),el=$('strip').children;for(;tick<to&&tick<N;tick++)el[tick].style.background=hot?'#FF4A1C':'#0D0D0D'}
+
+if(!reduce){
+  const introTl=createTimeline({id:'Scam Shield intro'});
+  introTl
+    .add('header',{id:'Header reveal',y:{from:-10,to:0},opacity:{from:0,to:1},duration:450,ease:easeOut},0)
+    .add('#v-detect .hero, #v-detect .trace',{id:'Main cards reveal',y:{from:16,to:0},opacity:{from:0,to:1},delay:stagger(80),duration:550,ease:easeOut},80)
+    .add('#dials .dial',{id:'Signal dials reveal',scale:{from:.94,to:1},opacity:{from:0,to:1},delay:stagger(55),duration:450,ease:easeOut},160)
+    .add('#tabs .acc',{id:'Channel tabs reveal',y:{from:12,to:0},opacity:{from:0,to:1},delay:stagger(65),duration:450,ease:easeOut},200);
+  introTl.init();
+}
+
+function setRisk(r,s){
+  if(activeRiskTl){activeRiskTl.pause();activeRiskTl=null}
+  const fromScore=curScore;
+  if(reduce){
+    scoreProxy.val=r;
+    s.forEach((x,i)=>{dialProxies[i].val=x});
+  }else{
+    const tl=createTimeline({id:'Risk telemetry update'});
+    tl.add(scoreProxy,{id:'Score readout',val:{from:fromScore,to:r},duration:850,ease:easeOut},0)
+      .add(dialProxies[0],{id:'Dial impersonation',val:{from:dialVals[0],to:s[0]},duration:900,ease:easeOut},0)
+      .add(dialProxies[1],{id:'Dial urgency',val:{from:dialVals[1],to:s[1]},duration:900,ease:easeOut},45)
+      .add(dialProxies[2],{id:'Dial money ask',val:{from:dialVals[2],to:s[2]},duration:900,ease:easeOut},90)
+      .add(dialProxies[3],{id:'Dial link rep',val:{from:dialVals[3],to:s[3]},duration:900,ease:easeOut},135);
+    tl.init();
+    activeRiskTl=tl;
+  }
+  $('verdict').textContent=r>=65?'Scam detected':r>=35?'Suspicious activity':r>0?'Looks safe':'Ready to analyse';
+  Q('#tabs .acc.on').forEach(a=>a.classList.toggle('hot',r>=65));
+  $('st-flags').textContent=Q('#stream mark').length;$('st-conf').textContent=Math.max(...s);$('st-lat').textContent=lat||'–';
+}
+
+function reset(){
+  timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);
+  if(activeRiskTl){activeRiskTl.pause();activeRiskTl=null}
+  $('stream').innerHTML='';setRisk(0,[0,0,0,0]);prog=0;total=1;hotSteps=[];tick=0;lat=0;$('st-lat').textContent='–';
+  Q('#strip i').forEach(i=>i.style.background='');$('dot').className='sq';$('status').textContent='Idle';startWave();
+}
+function busy(){$('dot').className='sq live';$('status').textContent='Analysing'}
+function done(sum,score){
+  $('status').textContent=score>=65?'Threat flagged':'Analysis complete';$('dot').className='sq';
+  hist.unshift({time:new Date().toTimeString().slice(0,5),channel:{sms:'SMS',audio:'Audio',live:'Live'}[ch],text:sum.replace(/<[^>]+>/g,'').slice(0,60),score});
+  hist=hist.slice(0,50);renderHist();
+}
+function appendMsg(label,html,isFlag){
+  const m=document.createElement('div');
+  m.className='msg'+(isFlag?' flag':'');
+  m.innerHTML=`<small>${label}</small>${html}`;
+  $('stream').appendChild(m);
+  if(!reduce){
+    animate(m,{id:'Segment message',y:{from:10,to:0},opacity:{from:0,to:1},duration:420,ease:easeOut});
+  }
+}
+function play(steps,from){
+  busy();total=steps.length;hotSteps=steps.map(s=>s.r>=65);if(!live)lat=Math.round(380+Math.random()*90);const gap=reduce?0:2000;
+  steps.forEach((st,i)=>timers.push(setTimeout(()=>{
+    appendMsg(i?'Continued':from,st.t,st.r>=65);
+    setRisk(st.r,st.s);prog=(i+1)/steps.length;stripTo(prog,st.r>=65);
+    if(i===steps.length-1)timers.push(setTimeout(()=>done(st.t,st.r),600));
+  },700+i*gap)));
+}
+
+function renderInput(){
+ const h={sms:`<textarea id="txt" aria-label="Message">USPS: Your parcel is on hold. An unpaid fee of $1.99 is required. Confirm within 12 hours at usps-redelivery.top/track</textarea><div class="row"><button class="btn" id="go">Analyse message</button></div>`,
+ audio:`<div class="row"><input type="file" id="file" accept="audio/*"><button class="btn" id="go">Analyse clip</button></div>`,
+ live:`<div class="row"><button class="btn" id="go">Start call monitoring</button><button class="btn o" id="stop">Stop</button></div>`}[ch];
+ $('inp').innerHTML=h;$('title').textContent=CH[ch];$('go').onclick=go;if($('stop'))$('stop').onclick=()=>{reset();if(ws)ws.close()}}
+
+async function go(){
+  reset();const url=$('api').value.replace(/\/$/,'');
+  if(!live){if(ch==='sms')play(sentenceSteps($('txt').value),'Incoming SMS');else play(SCEN[ch],ch==='live'?'Live call':'Audio clip');return}
+  try{busy();const t0=performance.now();
+    if(ch==='sms'){const r=await fetch(url+'/predict/sms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('txt').value})});lat=Math.round(performance.now()-t0);showSegs(await r.json(),'Incoming SMS')}
+    else if(ch==='audio'){const f=$('file').files[0];if(!f){err('Choose an audio file first.');return}const fd=new FormData();fd.append('file',f);const r=await fetch(url+'/predict/audio',{method:'POST',body:fd});lat=Math.round(performance.now()-t0);showSegs(await r.json(),'Audio clip')}
+    else{const mic=await navigator.mediaDevices.getUserMedia({audio:true});ws=new WebSocket(url.replace(/^http/,'ws')+'/ws/live');const rec=new MediaRecorder(mic);
+      ws.onopen=()=>{rec.ondataavailable=e=>{if(ws.readyState===1){ws.send(e.data);ws._t=performance.now()}};rec.start(2500)};
+      ws.onmessage=e=>{lat=Math.round(performance.now()-(ws._t||performance.now()));showSegs({segments:[JSON.parse(e.data)]},'Live call',true)};
+      ws.onclose=()=>{rec.state!=='inactive'&&rec.stop();mic.getTracks().forEach(t=>t.stop())}}
+  }catch(e){err('Could not reach '+url+'. Check the server is running and CORS is enabled.')}
+}
+function showSegs(d,from,append){
+  const steps=d.segments.map(s=>({t:mark(s.text,s.flags||[]),s:s.signals,r:s.score}));
+  if(append){const st=steps[0];appendMsg(from,st.t,st.r>=65);hotSteps.push(st.r>=65);total=hotSteps.length;setRisk(st.r,st.s);stripTo(Math.min(1,(tick+3)/N),st.r>=65);return}
+  play(steps,from);
+}
+function err(m){$('dot').className='sq';$('status').textContent='Error';$('stream').innerHTML=`<div class="msg flag">${esc(m)}</div>`}
+
+const cv=$('wave'),cx=cv.getContext('2d');
+function startWave(){cancelAnimationFrame(raf);amps=Array.from({length:90},(_,i)=>.18+.82*Math.abs(Math.sin(i*.37)*Math.sin(i*.11+1))*(.5+Math.random()*.5));draw(0)}
+function draw(t){if(t%2){if(!reduce)raf=requestAnimationFrame(()=>draw(t+1));return}
+ const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv._w!==w||cv._d!==d){cv.width=w*d;cv.height=h*d;cv._w=w;cv._d=d}cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+ const L=ch==='live',n=amps.length,bw=w/n,hot=+$('score').textContent>=65;
+ if(L&&!reduce&&t%4===0){amps.shift();amps.push(Math.max(.08,Math.abs(Math.sin(t*.09))*Math.random()*1.1))}
+ for(let i=0;i<n;i++){const bh=Math.max(4,amps[i]*h*.92),on=(L&&prog>0)||(!L&&i/n<=prog&&prog>0);
+  const hs=L?hot:hotSteps[Math.min(hotSteps.length-1,Math.floor(i/n*total))];
+  cx.fillStyle=on?(hs?'#FF4A1C':'#0D0D0D'):'#BDBDBD';cx.beginPath();if(cx.roundRect)cx.roundRect(i*bw+1,(h-bh)/2,Math.max(1,bw-3),bh,2);else cx.rect(i*bw+1,(h-bh)/2,Math.max(1,bw-3),bh);cx.fill()}
+ if(!reduce)raf=requestAnimationFrame(()=>draw(t+1))}
+
+async function renderPerf(){
+  if(activePerfTl){activePerfTl.pause();activePerfTl=null}
+  let m=demoMetrics;$('mtag').textContent='Sample values';
+  if(live){try{m=await(await fetch($('api').value.replace(/\/$/,'')+'/metrics')).json();$('mtag').textContent='From model server'}catch(e){$('mtag').textContent='Server unreachable: showing samples'}}
+  $('kpis').innerHTML=[['Precision',m.precision],['Recall',m.recall],['F1 score',m.f1],['False-positive rate',m.fpr]].map(([n,v])=>`<div class="kpi"><b data-v="${v*100}">0</b><span>${n} (%)</span></div>`).join('');
+  $('chf').innerHTML=Object.entries(m.channels).map(([n,v])=>`<div class="sig"><div class="r"><span>${CH[n]}</span><span class="v">${(v*100).toFixed(1)}%</span></div><div class="bar"><i data-w="${v*100}"></i></div></div>`).join('');
+  const c=m.confusion;$('cm').innerHTML=`<span></span><span class="l">Predicted scam</span><span class="l">Predicted safe</span><span class="l">Actual scam</span><div class="c ok" data-v="${c.tp}">0</div><div class="c no" data-v="${c.fn}">0</div><span class="l">Actual safe</span><div class="c no" data-v="${c.fp}">0</div><div class="c ok" data-v="${c.tn}">0</div>`;
+
+  if(reduce){
+    Q('#v-perf [data-v]').forEach(el=>{const n=+el.dataset.v,dec=n<100&&!Number.isInteger(n)?1:0;el.textContent=n.toFixed(dec)});
+    Q('#chf i').forEach(i=>i.style.width=i.dataset.w+'%');
+    return;
+  }
+
+  Q('#v-perf [data-v]').forEach(el=>{const n=+el.dataset.v,t0=performance.now(),dec=n<100&&!Number.isInteger(n)?1:0;(function f(x){const p=reduce?1:Math.min(1,(x-t0)/1300);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0)});
+  setTimeout(()=>Q('#chf i').forEach(i=>i.style.width=i.dataset.w+'%'),50);
+}
+
+function renderHist(){
+ $('hb').innerHTML=hist.map(r=>`<tr><td>${r.time}</td><td>${r.channel}</td><td>${esc(r.text)}</td><td><span class="sc" style="background:var(${col(r.score)})">${r.score}</span></td><td>${r.score>=65?'Likely scam':r.score>=35?'Suspicious':'Safe'}</td></tr>`).join('');
+ const a=hist.filter(r=>r.score>=65).length,b=hist.filter(r=>r.score>=35&&r.score<65).length,c=hist.length-a-b;
+ $('logn').innerHTML=`<span><i style="background:var(--hot)"></i>Scams ${a}</span><span><i style="background:var(--warn)"></i>Suspicious ${b}</span><span><i style="background:#fff"></i>Safe ${c}</span>`;
+ $('logl').innerHTML=hist.slice(0,3).map(r=>`<div class="lr"><span>${esc(r.text)}</span><b style="color:${r.score>=65?'var(--hot)':'#fff'}">${r.score}</b></div>`).join('')}
+
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q('#nav button').forEach(x=>x.setAttribute('aria-selected',x===b));Q('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='perf')renderPerf();if(b.dataset.v==='detect')startWave()};
+function pick(a){Q('#tabs .acc').forEach(x=>{x.classList.toggle('on',x===a);x.classList.remove('hot')});ch=a.dataset.c;reset();renderInput();if(!live)$('go').click()}
+$('tabs').onclick=e=>{const o=e.target.closest('.op');if(o){$('status').textContent=o.textContent.replace(' +','');return}const a=e.target.closest('.acc');if(a&&!a.classList.contains('on'))pick(a)};
+$('tabs').onkeydown=e=>{if(e.key==='Enter'){const a=e.target.closest('.acc');if(a&&!a.classList.contains('on'))pick(a)}};
+$('replay').onclick=()=>$('go').click();
+$('mode').onclick=()=>{live=!live;$('mode').classList.toggle('on',live);$('mode').textContent=live?'Live mode':'Demo mode';$('modeNote').textContent=live?'Requests go to your model server.':'Sample data. Switch to Live to call your model server.';reset();renderInput()};
+setInterval(()=>$('clock').textContent=new Date().toTimeString().slice(0,5),30000);$('clock').textContent=new Date().toTimeString().slice(0,5);
+renderInput();renderHist();reset();$('go').click();
+</script>
+</body>
+</html>
+
