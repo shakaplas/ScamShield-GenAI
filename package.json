@@ -1,0 +1,21 @@
+{
+  "name": "scamshield",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "editor": "animejs-editor serve"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@animatorkit/editor": "^1.0.1",
+    "tweaks": "^1.0.0"
+  },
+  "dependencies": {
+    "animejs": "^5.0.0"
+  }
+}

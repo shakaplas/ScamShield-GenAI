@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/tweaks/config.schema.json",
+  "scan": {
+    "roots": ["main-dashboard.html", "sentinel-dashboard.html", "threat-ops.html"],
+    "exclude": ["node_modules", ".npm-cache"]
+  }
+}
