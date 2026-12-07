@@ -1,0 +1,300 @@
+{"id": "tw-0000", "turns": ["蝦皮系統異常導致您上週訂單重複扣款，我們將進行退款作業，請確認您的帳號資料：http://j3so4ukc5x4.tw/verify 這是系統自動發送，請勿直接回覆。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 2}
+{"id": "tw-0001", "turns": ["健保局提醒：您近期門診資料異常，請您立即登入健保專區確認是否遭冒用。未於今日內處理將影響健保權益：http://3bb1jfmh2zpl.info/verify 這是系統自動發送，請勿直接回覆。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 4}
+{"id": "tw-0002", "turns": ["您的訂單出現異常重複扣款，請於今日17:00前至 ATM 操作取消，以免影響信用評等與未來交易權限。詳洽專線：03-12345678（客服黃小姐）"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 8}
+{"id": "tw-0003", "turns": ["親愛的客戶您好，這裡是台灣誠信貸款中心，目前推出「疫情紓困專案」，提供無工作證明、免保人、最快10分鐘核貸的小額貸款，只需加入官方LINE帳號即可申辦！  加入LINE客服：@loan-fast888"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 11}
+{"id": "tw-0004", "turns": ["您的信用評分接近通過標準，僅需補足系統擔保金 NT$3,000，即可立即放款至您帳戶。 請透過 LINE Pay 完成轉帳，轉帳後立即入帳，絕不額外收費，還有機會參加現金回饋活動。   加入LINE客服：@loan-fast888"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 12}
+{"id": "tw-0005", "turns": ["鍾先生您好，您本週三在本平台購買的書籍「深度學習入門」，目前因系統誤設已設定為12期扣款，若未即時處理，將連續扣款至信用卡帳戶，且造成不良紀錄。\n請您立即攜帶金融卡前往便利商店 ATM，依我方指示輸入指定代碼進行「錯誤訂單解除流程」。此操作不會產生實際費用，僅用作帳務解除設定。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 13}
+{"id": "tw-0006", "turns": ["【小額貸款快速通道】\n因應疫情影響，本行推出「急用金線上方案」，核貸門檻低、免工作證明、最快當日撥款！只要填寫資料或加入官方LINE，即可免費試算額度。? LINE：@loan-help999"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 14}
+{"id": "tw-0007", "turns": ["我真的愛你，從我們認識那天起我每天都在想你。但現在我陷入困境，我媽媽住院了，醫藥費我一人無法負擔，希望你能幫我這一次：http://7l5hn0fen2d4vq.tw/verify 請盡快處理，以免影響權益。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 15}
+{"id": "tw-0008", "turns": ["誠徵資料處理人員，工作內容簡單、不需經驗，每日可賺$6000起，居家上班即可，立即填寫應徵表單：http://5izvv219gy.net/verify 這是系統自動發送，請勿直接回覆。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 19}
+{"id": "tw-0009", "turns": ["?? 劉小姐您好，我們是國泰e貸小額貸款專員，看您最近分享的貼文提到收入不穩定，現在正好有一個「免保人、免工作證明」的貸款方案，專為臨時週轉設計！\n?? 線上申請、全程手機操作\n?? 核貸快速、還款彈性\n? 立即加LINE：@easy-loan777\n每日名額有限，歡迎諮詢！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 20}
+{"id": "tw-0010", "turns": ["?? 親愛的成員您好，我們是誠信小貸中心，目前配合政府防疫政策，開放「紓困貸款方案」：\n? 最快15分鐘放款\n? 無需財力證明\n? 信用不足可補足保證金處理\n?? 立即加客服LINE：@loan-safe888\n完成LINE Pay繳費後即放款，名額有限，錯過今天等下週！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 21}
+{"id": "tw-0011", "turns": ["???? 貸款不求人！就算你工作不穩、信用瑕疵也能借！\n我們幫過超過2000位上班族、自由接案者紓困成功！\n? 貸款金額最高 10 萬\n? LINE Pay 操作方便即刻處理\n? 加LINE專員：@fastloan88\n※24H在線服務，還可分期還款！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 23}
+{"id": "tw-0012", "turns": ["主旨：您的貸款申請已核准，請完成最後驗證\n尊敬的劉小姐您好，\n感謝您申請本行提供的無擔保小額貸款專案，您已通過初步審核。\n由於系統偵測您近期信用評級偏低，依規定需預先支付 NT$2,500 擔保保證金。\n請點選以下連結完成付款程序，以便順利撥款：\n?? 立即付款連結\n若有任何疑問，請回信或加LINE客服：@easyloan"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 24}
+{"id": "tw-0013", "turns": ["??【急缺手機兼職人員】??\n?? 每日3000元起，不出門、不囉嗦，只要有手機就能做！\n?? 幫忙點個影片按讚、留言，幫商家提高人氣\n?? 現領獎金！現領獎金！名額有限！\n?? 加LINE了解詳情  ID：@job-fast88"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 25}
+{"id": "tw-0014", "turns": ["您好?? 歡迎加入「人氣任務平台」！\n? 工作超簡單！手機點讚網紅影片即可，每次完成即獲$100-$300，日領可達$3000～$8000 ??\n任務完成即刻轉帳，不需面試、不用繳費，立即開始！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 26}
+{"id": "tw-0015", "turns": ["您好，這裡是【某某購物】客服中心，由於系統異常，您近期訂單已重複扣款兩筆。\n為保障您的權益，我們將協助您辦理退款程序。\n請攜帶金融卡至附近 ATM 依照指示完成退款操作，專人將電話全程協助。\n若不及時處理，將影響信用評分及後續付款功能，請您儘快配合辦理。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 28}
+{"id": "tw-0016", "turns": ["系統提醒：【購物平台訂單錯誤扣款通知】\n? 若您未於今天18:00前完成ATM操作退刷，我司將向銀行提交重扣紀錄，可能影響您的信用評等與日後貸款審查。\n請立即回撥專線0800-XXX-XXX聯繫退款客服。感謝您的理解與配合。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 30}
+{"id": "tw-0017", "turns": ["嗨～我幫姐姐賣掉她的動滋券，她人在國外用不到有2張面額300 + 1張面額600，全部出清只要$1,000元我之前也有轉讓過，保證可以用，付款後我馬上傳QR Code有需要嗎？我留給你"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 35}
+{"id": "tw-0018", "turns": ["?????您好，我是群主助理 Emily～\n目前團隊已鎖定一檔即將起漲的潛力股\n老師建議您可先小試牛刀，入金 30 萬搶第一波獲利\n我這邊會每日回報操作成果，帶您穩健翻倍\n有任何問題都可找我喔～??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 39}
+{"id": "tw-0019", "turns": ["【朱家泓老師親授飆股策略】\n想學習當沖高獲利技巧嗎？朱老師開班授課，名額有限，保證獲利！\n立即加入LINE群組：https://line.me/xxxxxx\n把握機會，讓您財富倍增！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 41}
+{"id": "tw-0020", "turns": ["?????學員 小晴分享：\n「以前根本不懂股市，進群一週就跟著老師進出南電(8046)，賺了快兩萬！」\n?????學員 阿康：\n「群內都是內線佈局，每次提示買點都準！連我老婆現在也想學！」\n??每天8:30準時發佈佈局股，僅限限量帳號同步！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 43}
+{"id": "tw-0021", "turns": ["您目前帳戶資產為 NT$329,200，恭喜今日獲利 +8.5%。\n??提醒：由於您尚未開通正式會員，出金功能暫時受限。\n若要解鎖帳戶，請轉入保證金 NT$200,000，平台將立即協助提領並退還保證金。\n?提醒：本優惠限今日前完成驗證，逾期將自動取消。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 44}
+{"id": "tw-0022", "turns": ["??【網購代刷員徵才】\n協助網路平台點讚、下單，回饋高達30%，每日可領現金。\n?? 須先提交帳戶資料以領薪，並完成LINE實名認證。\n加LINE應徵：@fastmoney"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 47}
+{"id": "tw-0023", "turns": ["??【五月天演唱會票急讓】\n公司配票剩下3張，原價 $3200，特價$9000 出清！\n超商代碼取票，先匯款保留，保證真票！\n?? 熱門場次快搶，加LINE詢問：@mayticket"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 53}
+{"id": "tw-0024", "turns": ["???【BLACKPINK高雄場門票】\n粉絲朋友臨時退團，3連號門票釋出！原價讓票\n請先匯$5000 訂金，我再提供 7-11 取票碼，全程保障\n?? 有興趣請+Line：@pinkpass"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 54}
+{"id": "tw-0025", "turns": ["??【急售｜IU演唱會票】\n誠讓1樓A區門票2張，原價轉讓，不加價\n先匯保證金$4000，立即給序號，自取保證安心\n?? 有意者私訊或加LINE：@iuconcert"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 55}
+{"id": "tw-0026", "turns": ["【中華電信客服】您好，您的電話帳單未繳清，請立刻撥打110報案以避免停話。請勿告知他人，等待進一步通知。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 58}
+{"id": "tw-0027", "turns": ["您好，我們發現您的帳戶可能遭冒用，請提供銀行卡資料以便比對簽名，務必保持電話暢通，確保資產安全。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 61}
+{"id": "tw-0028", "turns": ["為保護您的權益，請依照警方指示前往金融機構操作匯款，並配合監管程序，避免造成更大損失，謝謝您的配合。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 62}
+{"id": "tw-0029", "turns": ["區域主任這邊有位常客急用遊戲點數，我們這裡的機台剛好沒紙卷，請您先協助購買2萬元點數，拍照傳LINE給我確認，後續會馬上處理款項。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 64}
+{"id": "tw-0030", "turns": ["您好，我是超商區域主任，因系統故障無法直接提供遊戲點數，請幫忙先購買並回傳點數照片，稍後會把款項匯入您帳戶，麻煩您配合。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 65}
+{"id": "tw-0031", "turns": ["投資群裡大家都賺錢了！只要跟著老師操作，平台漏洞可以掌握，回報率超高，還有親友借錢加碼賺大錢的案例喔！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 68}
+{"id": "tw-0032", "turns": ["現在只差你了！多投資點，保證利潤超過120萬，但要先繳10%保證金才能出金，快點把錢準備好，別錯過賺錢機會！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 70}
+{"id": "tw-0033", "turns": ["你的帳號出現異常，要先繳保證金和手續費才能出金，請盡快匯款，不然錢會被凍結，這是唯一方法，趕快操作！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 71}
+{"id": "tw-0034", "turns": ["您好，這裡是購物平台客服，您的訂單被誤設為經銷商分期訂單，若不立即處理會被每月自動扣款。我們需要由銀行人員協助取消，請先提供您的帳號以便核對。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 72}
+{"id": "tw-0035", "turns": ["請依照我們LINE客服的指示，到ATM查詢餘額並拍照回傳，以確認您的帳戶安全。接著請將帳內金額全數提領，避免系統自動扣款造成損失。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 74}
+{"id": "tw-0036", "turns": ["您好，這裡是「購物網客服」，我們的系統剛剛遭到駭客入侵，您的訂單資料與經銷商資訊發生錯誤，為避免未來重複扣款，我們已將案件轉交給您的發卡銀行做緊急處理，請您保持電話暢通。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 76}
+{"id": "tw-0037", "turns": ["這裡是「○○銀行」，剛接獲平台通報，您的信用卡資料遭誤植為分期代收模式，需您配合執行取消程序，請先提供您該卡帳戶的前四碼及目前餘額，以便進行身份驗證並核對資料。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 77}
+{"id": "tw-0038", "turns": ["目前需要您配合進行兩筆測試交易來「取消重複刷卡」，請先匯款至系統指定帳號，銀行會立即退回款項並終止錯誤訂單，這是防止後續被連續扣款的重要手續，請務必配合。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 78}
+{"id": "tw-0039", "turns": ["系統顯示「尚未完成解除程序」，若未完成，銀行可能會將您視為經銷商賬戶進行資產凍結。為了避免風險，請再次操作一筆轉帳確認，我們會立即標記您為「正常消費者」身份"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 79}
+{"id": "tw-0040", "turns": ["?? 恭喜您在本平台累積虛擬幣獲利 NT$23,400 元！\n系統將於24小時內自動出金至您綁定帳戶\n請先支付「金流驗證費」NT$2980 元以確認身分\n?? LINE回傳轉帳憑證，即可完成最後步驟！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 85}
+{"id": "tw-0041", "turns": ["【租屋網通知】您預約的看屋地址：高雄市新興區中山路?段?號，時間：明日14:00。請於12:00前完成保證金匯款2萬元，逾時視同取消。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 88}
+{"id": "tw-0042", "turns": ["「目前有3組人在排隊，我們這邊是採『誠意先付制度』，先付才排得進名單。誠信經營十年，絕對不會黑你，我自己妹妹也住這一棟！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 89}
+{"id": "tw-0043", "turns": ["「您好，我對您賣的 Apple Watch 很有興趣，不過我習慣在購物平台交易比較安心，請您幫我上架到這個平台：https://shop-pay-safe.com/order?id=2837，我再從這邊下單喔～避免被詐騙的風險，謝謝??」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 90}
+{"id": "tw-0044", "turns": ["「您好，我是購物平台的客服小林，您目前尚未完成賣家身份認證，導致訂單無法正常成立。我們現在會以網路銀行方式驗證您的帳號，請您開啟網銀並照我們指示操作，確認後立即入帳款項喔～」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 92}
+{"id": "tw-0045", "turns": ["我們目前幫您驗證帳號，請打開銀行 App，點選「轉帳」，帳號我們這邊幫您填入。接下來會發送驗證簡訊給您，請回傳我們代為操作入帳。這只是系統測試，不會實際扣款，請放心。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 94}
+{"id": "tw-0046", "turns": ["「您好，我是××專員，今日會有檢方人員與您會面，請將帳戶、提款卡及印章一併交出，並將所有帳戶資金提領現金封袋交由專員帶回稽核，我們會開立收執單給您作為證明，48小時內會有通知，不必擔心。」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 98}
+{"id": "tw-0047", "turns": ["【警方通知】您好，我們接獲通報，您的身分證字號涉及金融洗錢案件，目前需配合監管名下帳戶以證明清白，請您配合提供帳戶資訊並交由檢調單位查驗。若不配合，恐列入刑事通緝名單。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 102}
+{"id": "tw-0048", "turns": ["【日薪3000元在家打工??】只要手機操作，協助店家刷好評、點贊、評論，輕鬆賺錢零經驗可！當日入帳不拖欠，保證真實，名額有限立即加入LINE：@easyjob88 預約說明！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 107}
+{"id": "tw-0049", "turns": ["【恭喜中獎】您的手機號碼被本公司抽中 Apple ipad Pro ??，請於今日內回傳基本資料及帳號資訊登記領獎，如逾期視同放棄，領獎需先繳稅及登記費1,280元，辦理完即可寄出。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 108}
+{"id": "tw-0050", "turns": ["【中華電信通知】您的電話帳單欠費新台幣38,280元，已移送警政系統處理。請立即聯絡客服專線，否則將移送地檢署強制執行。??（02）xxx-xxxx，請勿忽視此通知。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 109}
+{"id": "tw-0051", "turns": ["【台電催繳通知】用電戶：您已逾期三期未繳電費，本日中午將強制停電。如有疑慮請速撥客服（03）xxx-xxxx，或點此連結重新確認身分以暫緩處分 ??https://taipower.bill-fix.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 112}
+{"id": "tw-0052", "turns": ["寶貝～我已幫你註冊好了帳戶，APP我用很久了～超安全的！\n只要儲值到錢包，我幫你操盤，前面幾天先賺個3萬試試，感覺對了我們就一起加碼！??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 115}
+{"id": "tw-0053", "turns": ["平台暫時維護，我帳號也先被停用了，可能是最近太多人一起領錢。\n你先別急，我先去聯絡客服處理一下～"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 118}
+{"id": "tw-0054", "turns": ["您好，我是兆豐銀行風控中心，您帳戶出現異常交易，我們已啟動帳戶保全機制。\n請您現在攜帶提款卡前往最近的ATM，選擇「英文模式」並操作我們提供的步驟，以解除警示。逾時將凍結帳戶並報警"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 120}
+{"id": "tw-0055", "turns": ["您好，這裡是蝦皮金流客服。\n因系統異常，您的訂單無法出貨，請您點選以下連結加入官方Line客服帳號，我們將協助您辦理退款程序。\n?? https://shopee-refundtw.com（"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 121}
+{"id": "tw-0056", "turns": ["恭喜您！\n您在台灣Pay信用卡滿額抽獎活動中獲得「iPhone 15 Pro Max」！\n請立即填寫您的領獎資訊（含身分證與銀行帳號）以完成兌獎?? http://win-apple-tw.com（"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 122}
+{"id": "tw-0057", "turns": ["我已經和我媽談好了，等我這筆投資結束，我就來台灣娶妳，這次是真的了！\n但…我資金卡在系統裡，臨時需要2萬才能補保證金出金，不然帳號會被凍結，我們的未來也會被影響…\n幫幫我好嗎？這是我們幸福的最後一步了 ??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 127}
+{"id": "tw-0058", "turns": ["我朋友有個穩賺不賠的項目，只需要你提供一個帳戶配合進出資金，你可以賺到一成佣金耶～\n不用風險，帳戶給我就好，真的啦，我也這樣賺了一陣子了??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 131}
+{"id": "tw-0059", "turns": ["我以前是旅行社導遊，疫情後就轉做金融投資了～\n其實很想找一個懂我、支持我的人一起努力。\n如果你信我，我帶你一起操作，不然我們永遠只是網友??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 132}
+{"id": "tw-0060", "turns": ["如果今天我遇到困難，你願意幫我嗎？\n我手機壞掉了，需要3千修一下才能繼續跟你聯絡…你願意相信我一次嗎？"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 133}
+{"id": "tw-0061", "turns": ["在直播平台你對我這麼好，我真的很感動??\n平台抽成太高了，我可以私下帶你進投資群組，一起賺錢比較實際啦～"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 134}
+{"id": "tw-0062", "turns": ["我爸爸突然中風住院了…醫藥費真的太貴了，我一個人好辛苦…\n我不想跟別人借錢，只想問你能不能先幫我，之後我一定會還你??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 135}
+{"id": "tw-0063", "turns": ["這裡是台北地檢署，您名下帳戶涉及詐騙洗錢案，需要凍結帳戶配合調查，我們會派員前往收取存摺與提款卡，期間不得外洩。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 139}
+{"id": "tw-0064", "turns": ["我們是合法的「銀髮養老投資平台」，只要投資10萬，每月保證領回8千元現金回饋，安全又穩定，適合退休人士。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 140}
+{"id": "tw-0065", "turns": ["菩薩有感應您最近身體狀況不穩、子孫運不佳，我們正在為信徒舉辦平安法會，只需功德金3,600元，即可替家人祈福保平安。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 141}
+{"id": "tw-0066", "turns": ["您好，您中華電信帳號欠費8,600元，系統將停話處理，請您速撥客服或轉帳補繳，避免門號列入黑名單。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 142}
+{"id": "tw-0067", "turns": ["這裡是國稅局，您的戶頭被通報異常，可能被人冒名開發票逃漏稅，請攜帶存摺、身分證與印章到指定地點配合調查，否則依法偵辦"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 145}
+{"id": "tw-0068", "turns": ["您好，您符合「新手媽媽補助」資格，只要填寫資料並綁定帳戶，就能領取6,000元現金補助，點此領取??https://taipower.bill-fix.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 146}
+{"id": "tw-0069", "turns": ["我們是專業親子攝影團隊，目前針對6歲以下孩子提供免費寫真服務，只需預付保留金5000元即可安排拍攝時段～"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 147}
+{"id": "tw-0070", "turns": ["老婆我手機壞了現在人在外面臨檢，需要你幫我先轉2萬元給朋友周轉一下，等我晚上回家再說，這是我臨時用的帳號。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 149}
+{"id": "tw-0071", "turns": ["恭喜您獲得媽媽醫療補助資格，補助金額高達12,000元，只需匯入1,200元驗證身份，補助款將即日入帳。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 150}
+{"id": "tw-0072", "turns": ["媽咪妳好，您被選中獲得「免費試用高級嬰兒揹巾」資格，只需付運費$19999元即可宅配送達，快來填單領取吧！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 151}
+{"id": "tw-0073", "turns": ["嗨！我是Youtuber阿宏～你有參加我們抽獎活動喔！你抽中iPhone手機啦！請先用LINE聯絡小編並購買5000元點數驗證資格??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 155}
+{"id": "tw-0074", "turns": ["欸我手機不方便打字，你可以幫我去買一下點數卡嗎？我有急用，回頭馬上轉給你，我現在在外面不能行動QQ"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 156}
+{"id": "tw-0075", "turns": ["我們是【天堂M代儲官方】，本週限時代儲8折優惠，請先購買2,000元MyCard點數並提供卡號及密碼完成充值～"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 157}
+{"id": "tw-0076", "turns": ["您好，您在IG上參加的團購操作錯誤，目前需您先支付錯誤金額的點數卡$1,000元，待系統核對後立刻退款，請儘速回覆序號！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 160}
+{"id": "tw-0077", "turns": ["??【二手iPhone 16超便宜】只要$9,000！\n??限量一台，快私訊搶購\n??提供帳號匯款，標榜當天寄出"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 163}
+{"id": "tw-0078", "turns": ["??【Switch 2 OLED版限量現貨】$4,500免運帶回家！\n??附發票、保固\n??LINE下單付款即可安排出貨"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 164}
+{"id": "tw-0079", "turns": ["【阿肥區長】您好，我是阿肥區長，選舉將近資金緊張，急需週轉，請您幫忙匯款支持，帳號是543，感謝您的幫助！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 166}
+{"id": "tw-0080", "turns": ["您好，我是沃德區長，因疫情影響導致選舉活動經費不足，急需一筆流動資金週轉，請您先匯款新台幣2萬元至以下帳戶，完成後會有專人與您聯絡說明後續補助細節，感謝您的支持與配合"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 170}
+{"id": "tw-0081", "turns": ["我是○○議員，近期選舉資金遭遇困難，急需您的協助提供週轉金，匯款後請回覆交易明細，以便後續核銷，所有款項均會用於服務地方民眾，懇請您體諒並支持。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 172}
+{"id": "tw-0082", "turns": ["這裡是○○區長辦公室，近期選舉將至，需先行支付廣告宣傳費用，請您匯款新台幣1萬元至指定帳戶，稍後會給予正式發票及感謝狀，感謝您的支持與合作。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 173}
+{"id": "tw-0083", "turns": ["您好，我是您區的議員○○，因選舉支出龐大，需先籌措部分資金支應活動，請您先匯款至下方帳號，款項會全數用於選舉相關支出，請您放心。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 174}
+{"id": "tw-0084", "turns": ["兄弟，這投資平台超安全，都是大公司背書，你只要先付保證金，就能每天看到收益增加，錢很快就能回本，別猶豫了，快點加入！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 178}
+{"id": "tw-0085", "turns": ["嗨！你看這個投資專案，每周都有分紅，我都已經入金了，現金流超棒，你快申請帳號，繳保證金後，等我帶你賺錢！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 179}
+{"id": "tw-0086", "turns": ["投資網站新手優惠來了，只要交保證金，就能享受高額獲利保障，週週有收益，錢滾錢很快，別錯過了，趕快註冊！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 180}
+{"id": "tw-0087", "turns": ["最近這平台超熱門，很多人都賺到錢了，你要不要跟我一起試試？先交保證金，網站會幫你操作，賺錢真的很簡單，現在不開始更待何時！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 181}
+{"id": "tw-0088", "turns": ["哈囉！最近我們投資的平台收益非常穩定，每週都能看到回報，現在新用戶有特別優惠，只要入金4000元作為保證金，就能享受每日分紅，投資零風險保本，等你一起加入，一起賺錢！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 182}
+{"id": "tw-0089", "turns": ["最近疫情讓很多人收入減少，我這邊有個投資管道，風險極低，每月固定分紅。你只需要先入金保證金，之後我會教你怎麼操作，這是讓錢滾錢的好機會，真的很適合你這種剛起步的朋友！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 184}
+{"id": "tw-0090", "turns": ["我們這個平台的收益方式非常簡單，入金4000元保證金後，系統自動幫你投資各大幣種，每週收益穩定增長，現在推薦你加入還能拿到額外獎金，早點加入賺得多！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 185}
+{"id": "tw-0091", "turns": ["你放心，這個網站是我親自操作過的，現在每週穩定出金，我們組織也很大，有專人24小時客服。先交保證金後，你就能開始獲利，錢很快就能看到入帳，真的很可靠！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 186}
+{"id": "tw-0092", "turns": ["聽我說，現在入金保證金是唯一風險，但有內部團隊操作，收益率非常高。平台每週有收益結算，且可以隨時提領，很多朋友都賺了，別再猶豫了，先交保證金，後面我幫你操作。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 188}
+{"id": "tw-0093", "turns": ["你放心，這是我親身經歷過的投資管道，現在只要入金保證金，平台會派人代操，幫你操作投資標的，每週都能看到收益報表，讓你安心，先試試看吧！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 189}
+{"id": "tw-0094", "turns": ["這個網站有專業操盤團隊，入金保證金後會幫你做資產配置，讓你的錢穩定成長，現在加入還有入會優惠，別錯過這次賺錢機會，趕快申請帳號，我幫你辦理。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 190}
+{"id": "tw-0095", "turns": ["我知道你剛開始接觸投資會有疑慮，但這個平台是真實可靠的，先交保證金後，系統會自動為你做投資配置，收益會自動顯示，你會看到每天的賺錢數字，讓你放心賺錢，趕緊加入"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 191}
+{"id": "tw-0096", "turns": ["大家好，我是XXX投資理財老師，最近發現一個穩定獲利的平台，只要入金5000元就能開始操作，這是我親自驗證過的系統，收益每天都能查到，我帶你一起賺錢，放心跟著做！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 192}
+{"id": "tw-0097", "turns": ["各位投資新手不要怕！我是你的理財老師，我帶你加入這個專業團隊，入金3000元作為保證金後，平台會自動幫你配置資產，穩定獲利，我會在群裡每天分享操作心得，別錯過！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 194}
+{"id": "tw-0098", "turns": ["親愛的朋友們，我是XXX老師，近期我合作的投資平台表現超好，每週都有分紅，入金門檻低，只要4000元保證金就能開始，風險極低，跟著我操作，你絕對不會後悔！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 195}
+{"id": "tw-0099", "turns": ["理財不難，只要有好的老師帶路。我是XXX，帶你加入一個虛擬貨幣投資平台，入金保證金4000元開始，系統自動分紅，每天都有收益報表，跟著我操作，財富快速增值！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 200}
+{"id": "tw-0100", "turns": ["嗨，朋友！這是最新虛擬幣投資平台，只要入金1000美元，30天內保證翻倍獲利，沒風險還能隨時提領，我已經入金了，想一起賺錢嗎？快來找我！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 202}
+{"id": "tw-0101", "turns": ["【限時優惠】我們的虛擬貨幣交易系統搭配AI智能操盤，保證每日穩定收益5%，新會員入金享8%額外獎勵，趕快加入，錯過後悔！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 203}
+{"id": "tw-0102", "turns": ["投資虛擬幣別再猶豫！只要入金500美元，系統會自動幫你分配最熱門幣種，收益安全又快速，現在加入還有專屬理財顧問全程陪伴指導！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 204}
+{"id": "tw-0103", "turns": ["虛擬幣投資就是要趁早！我們的智能交易系統已幫助上千人賺大錢，入金1000元即可開始，隨時可提領，沒風險，保證賺錢！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 209}
+{"id": "tw-0104", "turns": ["快加入我們的虛擬貨幣投資計劃，入金保證金只要1000美元，即享受每日分紅，平台安全可靠，24小時客服支持，讓你投資零風險！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 211}
+{"id": "tw-0105", "turns": ["你的手機已被植入木馬，所有通訊錄和私密照片都已被備份，若不想被公布於網路，請立即支付1000美元贖金至以下比特幣地址。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 213}
+{"id": "tw-0106", "turns": ["我們已取得你電腦的全部資料，包括敏感文件和密碼，現在要求你支付500美元贖金，否則我們將向你的所有聯絡人發送這些資料。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 214}
+{"id": "tw-0107", "turns": ["警告！你的裝置已被遠程控制，內含隱藏鏡頭錄像。若想避免醜聞曝光，請在24小時內支付0.3 BTC，逾期不候。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 215}
+{"id": "tw-0108", "turns": ["您的電腦被勒索軟體加密，所有檔案無法開啟，若需解鎖，請支付400美元比特幣，支付後將提供解鎖工具。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 217}
+{"id": "tw-0109", "turns": ["注意！我們已破解你所有社交媒體帳號密碼，若不想看到帳號被盜用發出不當訊息，請立即支付贖金。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 220}
+{"id": "tw-0110", "turns": ["我們已安裝間諜軟體監控你手機，並錄製私人對話，若想刪除資料，請在48小時內匯款比特幣0.4 BTC，逾期公開無誤。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 221}
+{"id": "tw-0111", "turns": ["警告！發現手機有惡意軟體正在竊取您的個人資訊，請立即聯繫客服或下載安全工具以保護您的帳號安全。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 223}
+{"id": "tw-0112", "turns": ["您的手機感染勒索軟體，部分資料已被加密，若要恢復請先下載防毒程式並付款贖金。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 229}
+{"id": "tw-0113", "turns": ["您好，感謝您應徵家庭代工，請先支付材料費3000元，並將提款卡、存摺寄至指定超商，以便確認入職資格。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 232}
+{"id": "tw-0114", "turns": ["您好！請先繳交材料費，並寄提款卡、存摺至指定超商，入職手續完成後即開始安排工作。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 237}
+{"id": "tw-0115", "turns": ["代工材料費需先支付，請寄提款卡與存摺至指定超商，確認後開始代工工作。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 239}
+{"id": "tw-0116", "turns": ["【防疫補助申請】親愛的市民，請至以下網址輸入銀行帳戶與身分證明資料，即可獲得補助金。\n網址：healthaid-info.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 242}
+{"id": "tw-0117", "turns": ["【緊急通知】您有一筆防疫補助款待領取，請點擊連結上傳身份證照片及手機驗證碼以完成申請。\n網址：www.covid19-aid.net"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 243}
+{"id": "tw-0118", "turns": ["【重要訊息】為加速補助金發放，請於本日內透過連結完成身分驗證及銀行帳戶登記。\n網址：health-subsidy2025.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 246}
+{"id": "tw-0119", "turns": ["【防疫專案補助】請即刻點擊以下連結，提交身份證與銀行帳號資訊，補助金將盡速入帳。\n網址：www.subsidyapply-health.net"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 247}
+{"id": "tw-0120", "turns": ["【限時特惠】20年老店驚爆出清，原價6999元小米手機，現只要1999元，免運費，貨到付款！數量有限，速搶！\n網址：www.cheap-phone-sale.club"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 249}
+{"id": "tw-0121", "turns": ["【手機清貨專案】疫情影響，20年老店倒閉清倉，小米手機只賣1999元，貨到付款，拆箱驗貨。\n網址：www.sale-phone-limited.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 253}
+{"id": "tw-0122", "turns": ["【官方直營清倉】20年手機老店因疫情停業，iPhone新品低價出清，最低1999元起，僅支持超商貨到付款，數量有限，快搶！\n網址：www.iphonesale2025.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 255}
+{"id": "tw-0123", "turns": ["【貨到付款】iPhone最新款限時促銷，疫情期間特惠價1999元，免運費，7天鑑賞期，支持拆箱驗貨，立即下單！\n網址：www.buyiphonecheap.net"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 256}
+{"id": "tw-0124", "turns": ["【超商取貨】疫情影響手機行業，iPhone全面清倉，最低1999元，貨到付款，拆封滿意可立即付款，不滿意可退貨！\n網址：www.iphonestoreclearance.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 257}
+{"id": "tw-0125", "turns": ["「這裡是台北地方法院，您名下電話帳號涉及跨國電信詐騙集團，檢察官要求凍結資金調查。為了保障您帳戶安全，請立即前往臨櫃轉帳至安全帳戶！」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 259}
+{"id": "tw-0126", "turns": ["「我們是財政部稽核組，您過去的報稅資料有異常，恐涉重大逃漏稅，需繳交10萬元保證金以暫緩司法程序。請您即刻匯款至指定帳戶配合調查。」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 260}
+{"id": "tw-0127", "turns": ["「這裡是台電催收專線，您於新北市有長期欠費，金額累積達8萬元，因資料異常已轉司法程序。建議您主動聯繫調查官清查，不然將凍結帳戶並限制出境。」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 262}
+{"id": "tw-0128", "turns": ["「您好，我們是中華電信法務部，查到您曾開設手機門號供他人犯罪使用，恐涉電信詐欺。現需保全您帳戶資金，請即匯保證金以暫緩強制執行。」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 263}
+{"id": "tw-0129", "turns": ["「我是內政部調查局黃股長，您涉嫌身份被冒用辦理虛假護照，現列為司法監控對象。若非本人操作，請配合金融清查作業並匯入6萬元帳戶做臨時保管。」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 264}
+{"id": "tw-0130", "turns": ["「您好，這裡是監察院高檢署特別調查組，我們掌握到您身分資料涉及洗錢案主謀，目前查緝中。為避免誤抓誤判，您需先配合匯款做初步篩查調查。」"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 267}
+{"id": "tw-0131", "turns": ["【中華郵政提醒】您有一筆自國外寄送之包裹（單號：#TWX92738）因地址錯誤導致配送失敗，並產生 NT$1,258 關稅，請點選下方連結完成補繳以重新安排配送。\n?? tw-postal-checks.cc"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 268}
+{"id": "tw-0132", "turns": ["?? 親愛的顧客您好，您的國際包裹（海關代碼#C3YT72）需補交通關稅金 NT$2,340，請於24小時內完成繳費以免包裹退回國外。\n?? 付款連結：tw-customs-clearance.pw"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 269}
+{"id": "tw-0133", "turns": ["【中華郵政提醒】?? 您的快遞需補交【關稅+檢疫費用】共 NT$1,990。系統將於 2 小時內自動銷毀未付款包裹，點擊連結補繳：\n?? post-logistic-pay.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 270}
+{"id": "tw-0134", "turns": ["【行政院提醒】您符合第五波防疫急難補助資格，請於今日內完成登錄：https://gov-help2025.org"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 277}
+{"id": "tw-0135", "turns": ["【健保署公告】您因疫情隔離滿7日，可申請慰問補貼金$12,000元，請至網站申辦：https://covid-support.health.g0v.tw"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 280}
+{"id": "tw-0136", "turns": ["【2025防疫津貼】因政府行政疏失，您尚有一筆$10,000未領補貼，請立即登錄領取：https://gov-urgent.com.tw"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 281}
+{"id": "tw-0137", "turns": ["【防疫補助金提醒】目前仍未確認您帳號，補助恐將作廢，請即刻完成認證：https://taiwan-covid-support.net"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 282}
+{"id": "tw-0138", "turns": ["【衛福部緊急通知】因疫情蔓延，啟動追加防疫現金補助，請點選下方網址完成申請：https://epidemic-aid.mohw.org"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 284}
+{"id": "tw-0139", "turns": ["媽，我手機弄丟了，這是朋友的LINE，幫我轉個帳，等下我打給妳講清楚。先幫我轉2萬到這個帳戶：中國信託822-1234XXXXXX，拜託！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 287}
+{"id": "tw-0140", "turns": ["哥，我手機壞了，這是我臨時號碼。剛抽中股票配股，但帳戶裡金額不足，急需先補差額，這是證券公司臨時帳戶：700-1234567XXX，幫我一下！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 288}
+{"id": "tw-0141", "turns": ["姐，我在日本，公司股票抽籤中獎但沒錢繳款，台灣的證券戶也不能用，我有請朋友先給你帳號，你幫我匯一下，急！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 289}
+{"id": "tw-0142", "turns": ["爸，我現在人在外地臨時出差，手機和卡都鎖住了，急需用錢，這是財務助理的帳號，請你先匯3萬給我應急，晚點再回報。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 290}
+{"id": "tw-0143", "turns": ["表妹，我在外地被臨檢，警察說我證件有問題，現在需要保證金2萬才能放人。你幫我匯到這個帳號，回家再給你！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 291}
+{"id": "tw-0144", "turns": ["弟，我今天在香港開戶有問題，現在卡被凍結，要臨時繳交罰金，我朋友先提供這個帳號：台新812-9876XXXXXX，麻煩轉2萬先救急！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 293}
+{"id": "tw-0145", "turns": ["表哥，我這邊卡被鎖了，公司急叫我去交資料處理，但要先繳保證金。你先幫我繳這筆錢，我晚上過去拿給你，真的很急！"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 295}
+{"id": "tw-0146", "turns": ["爸，我的帳戶遭到凍結，警察說我資料被盜用了，我現在只能用朋友的戶頭處理一些事，先幫我匯款到 004-0000123456789，等一下我打給你。"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 296}
+{"id": "tw-0147", "turns": ["【限時出售】Switch OLED＋原廠手把＋3款熱門遊戲 只要$4800！\n搬家清倉特賣！誠可小議～私訊詳談 ?\n?? 加我Messenger聊 ??"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 299}
+{"id": "tw-0148", "turns": ["??【清倉價】全新 Dyson 吹風機只要$3500\n限最後3台，快來搶！\n?? 臉書留言＋1，我私訊你"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 300}
+{"id": "tw-0149", "turns": ["您好，您訂購的「陶瓷保溫杯」已於今日出貨，物流編號：78654321，預計三日內抵達，請留意簡訊通知。\n（蝦皮購物提醒）"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 301}
+{"id": "tw-0150", "turns": ["您好，我是上次在「寵物用品二手社團」與您聯繫的賣家，狗狗推車目前還有，您方便本週末來新店面交嗎？"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 304}
+{"id": "tw-0151", "turns": ["您的博客來訂單 #3847261 已完成付款，預計 3-5 個工作天送達。如需修改地址，請登入會員中心操作。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 305}
+{"id": "tw-0152", "turns": ["?? 您的 momo 購物網訂單已完成配送，感謝您的購買，若滿意服務請幫我們按五星評價！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 306}
+{"id": "tw-0153", "turns": ["您好，這邊是台北富邦銀行，感謝您申辦信用卡，本行已收到您的資料，後續會由專人與您聯絡確認身分。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 310}
+{"id": "tw-0154", "turns": ["?? 租屋小提醒：5/25（六）下午會有水塔清洗，當日中午12點到下午5點會暫停供水，請提早儲水喔！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 311}
+{"id": "tw-0155", "turns": ["您好，我是週日來看沙發的黃小姐，沙發坐起來很舒服，我這週五可安排人自取，可以嗎？"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 314}
+{"id": "tw-0156", "turns": ["午餐訂購提醒：今天中午有便當團，請 11:30 前填寫訂單表單，謝謝大家配合～"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 315}
+{"id": "tw-0157", "turns": ["Apple 維修通知：您的 iPhone 維修進度為「已完成」，請攜帶身分證與維修單至台北信義門市取機。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 316}
+{"id": "tw-0158", "turns": ["郵局通知：您有一件包裹因地址不詳而無法投遞，請攜帶身分證於三日內至所轄郵局領取。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 317}
+{"id": "tw-0159", "turns": ["哈囉，我是之前在展場認識的 Amber！你的攝影作品真的很棒，有 IG 或網站可以追蹤嗎？"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 318}
+{"id": "tw-0160", "turns": ["台灣大車隊感謝您搭乘本次行程，回饋乘車金 NT$20，請至 App 領取，下次搭車折抵。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 319}
+{"id": "tw-0161", "turns": ["您的全家超商店到店包裹已到貨：取貨編號【F8653】，請於 5/25 前至門市完成取件，謝謝。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 320}
+{"id": "tw-0162", "turns": ["劉小姐您好，這裡是國泰世華銀行客戶服務中心，提醒您本月的信用卡帳單已出，請至官網或APP查閱。若有疑問歡迎洽詢客服專線。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 321}
+{"id": "tw-0163", "turns": ["我們是知名品牌社群行銷公司，誠徵短期社群操作助理，須基本電腦操作能力，可遠端工作。請至104投遞履歷，謝謝！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 326}
+{"id": "tw-0164", "turns": ["家庭主婦創業說明會\n經濟部推出「家用創業貸款」與電商培訓課程，適合居家照顧者參加，請至 gov.tw 創業專區報名。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 327}
+{"id": "tw-0165", "turns": ["【銀行通知】\n您好，我們已收到您反映之誤扣問題，處理進度可於銀行APP查詢。若需協助，請撥打本行客服專線：0800-XXX-XXX。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 328}
+{"id": "tw-0166", "turns": ["國發會理財教育平台提醒：網路上號稱「保證獲利」、「穩賺不賠」的投資計畫多為詐騙，請勿輕信！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 331}
+{"id": "tw-0167", "turns": ["【誠品人會員】您好，您已獲得5月專屬生日優惠券，憑此簡訊至全台誠品書店享95折優惠，有效期限至 5/31 止。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 333}
+{"id": "tw-0168", "turns": ["【兆豐銀行通知】您的信用卡帳單已出帳，總金額為 NT$5,430，繳款截止日為 2025/05/25，請於期限前繳納以免產生利息。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 335}
+{"id": "tw-0169", "turns": ["【聯邦銀行】小額信貸專案，年利率最低 2.88%，貸款額度最高 30 萬元，限聯邦卡友申請，詳情請洽官網或分行。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 337}
+{"id": "tw-0170", "turns": ["【yes123求職網】您投遞的「門市人員」職缺，企業已閱讀履歷，請保持手機暢通，以利後續面試聯繫。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 338}
+{"id": "tw-0171", "turns": ["台北市就業服務處最新職缺：倉儲助理、門市店員、計時工讀等，歡迎至官網查詢與投遞履歷。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 340}
+{"id": "tw-0172", "turns": ["金管會公告：近期出現冒用合法金融機構名義進行貸款詐騙，請勿提供個資與信用卡資訊給來路不明者。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 341}
+{"id": "tw-0173", "turns": ["國家圖書館提醒：您預約的《人工智慧概論》書籍已到館，請於3日內至借書櫃檯領取，逾期將自動取消預約。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 342}
+{"id": "tw-0174", "turns": ["Hami書城會員限定：本週五起至週日，指定電子書全館7折起，輸入折扣碼「MAYREAD」再享95折！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 343}
+{"id": "tw-0175", "turns": ["【1111人力銀行】最新職缺推薦：行政助理、資料輸入員、遠端客服，月薪最高達45K，立即投遞！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 347}
+{"id": "tw-0176", "turns": ["【人力資源通知】台積電新竹廠現正徵才：操作技術員、檢驗員，提供完善培訓，薪資優渥。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 349}
+{"id": "tw-0177", "turns": ["【遠端工作推薦】內容審核員徵才中，不需電話、不需推銷，工作時間彈性，歡迎居家辦公。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 352}
+{"id": "tw-0178", "turns": ["【職涯發展講座】職場履歷健檢免費活動5/26於台北青發中心舉行，報名從速。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 353}
+{"id": "tw-0179", "turns": ["【誠品生活】誠品敦南店誠徵夜班補貨員，時薪180元，另有夜間津貼，歡迎應屆畢業生"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 356}
+{"id": "tw-0180", "turns": ["【工作推薦】餐飲內場人員徵才，無經驗可，公司提供全套培訓，每週排休兩天。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 357}
+{"id": "tw-0181", "turns": ["【獵才通知】您具備行銷經歷？某外商科技公司誠徵數位行銷經理，年薪上看百萬，立即了解。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 358}
+{"id": "tw-0182", "turns": ["【台灣就服網】工研院徵「技術研發人員」，理工相關背景佳，工作地點：竹科。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 359}
+{"id": "tw-0183", "turns": ["【南港軟體園區職缺】科技公司誠徵前端工程師，待遇從優，另有年終與股票分紅。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 360}
+{"id": "tw-0184", "turns": ["【Job雲】您可設定每日精選職缺通知，根據您設定的關鍵字，自動推播合適職缺！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 361}
+{"id": "tw-0185", "turns": ["【志工招募】花博園區徵求導覽志工，每週服務半天，提供訓練課程與認證。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 363}
+{"id": "tw-0186", "turns": ["【台灣證交所】近期投資詐騙頻傳，請認明合法證券商，勿將資金交付陌生人。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 366}
+{"id": "tw-0187", "turns": ["【富蘭克林華美】每月線上說明會，解讀市場動態、升息趨勢與配置建議。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 373}
+{"id": "tw-0188", "turns": ["【金融監督管理委員會】詐騙案例增多，請勿加入社群推銷「短線暴利」商品。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 374}
+{"id": "tw-0189", "turns": ["【金管會提醒】境外詐騙集團假冒台灣合法金控名稱發送訊息，請勿回應。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 383}
+{"id": "tw-0190", "turns": ["[人力銀行通知] 您已應徵「倉儲理貨員」，企業將於三日內通知是否面試，祝您求職順利。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 384}
+{"id": "tw-0191", "turns": ["感謝您報名參加「1111人力銀行」線上就業講座，直播連結將於開場前30分鐘寄至您信箱，敬請留意。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 385}
+{"id": "tw-0192", "turns": ["?【永豐證券通知】您下單的「台積電」股票已成功成交，成交價格 $830，數量100股，歡迎使用手機APP查詢。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 387}
+{"id": "tw-0193", "turns": ["【Line Pay Money】您今日支付 7-11 $150 成功，餘額尚有 $2,320，感謝使用 Line Pay。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 393}
+{"id": "tw-0194", "turns": ["【蝦皮商城】訂單#SHP999872 配送進度更新：已完成配貨，預計後天送達，感謝您的耐心等待。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 397}
+{"id": "tw-0195", "turns": ["【台灣大哥大】我們不會以電話要求您提供信用卡、銀行帳戶資訊，如有疑似詐騙請撥165查證。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 399}
+{"id": "tw-0196", "turns": ["【台灣高鐵】您已成功預約5月25日 台北→高雄車票，車次123，出發時間 14:00，請提早至車站報到。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 401}
+{"id": "tw-0197", "turns": ["【Google 帳號安全通知】您的帳戶於新裝置登入，若非本人操作，請立即更改密碼並檢查帳號活動紀錄。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 402}
+{"id": "tw-0198", "turns": ["「您好，我是房東，這間房目前還在出租中，若您方便，可直接約時間來現場看屋，不需事先匯款。」"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 403}
+{"id": "tw-0199", "turns": ["「看屋完全免費，若有意租屋，我們會當場簽訂租約與收據，並由合法仲介協助處理流程。」"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 404}
+{"id": "tw-0200", "turns": [".「您好，我對您的商品有興趣，請問可以面交嗎？或是使用蝦皮下單寄送也可以，謝謝！」"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 405}
+{"id": "tw-0201", "turns": ["「您好，這是中華電信提醒，您本月帳單為新台幣820元，請於5月31日前繳費，謝謝您的配合。」"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 406}
+{"id": "tw-0202", "turns": ["「您好，這是來自稅捐處的通知，您可透過官方網站查詢稅務資料或撥打客服電話：0800-000321 進行洽詢。」"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 408}
+{"id": "tw-0203", "turns": ["「臺灣高等檢察署提醒民眾，若接獲來電要求交付現金或金融資料，請提高警覺並撥165反詐騙專線。」"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 409}
+{"id": "tw-0204", "turns": ["您好，若您對基金投資有興趣，建議透過合法金融機構如永豐、富邦等進行諮詢與開戶。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 411}
+{"id": "tw-0205", "turns": ["交通部提醒：請定期至監理服務網查詢車輛罰單與繳費資訊，避免逾期產生利息與罰款。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 413}
+{"id": "tw-0206", "turns": ["您好，這裡是591上的套房屋主，目前房子仍有空，如果您有興趣可以約時間來現場看屋，平日晚上或週末皆可配合，地點在捷運公館站附近，租金每月13,000元，含水網，電費另計。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 414}
+{"id": "tw-0207", "turns": ["目前有幾位租客在排看，若您有確定時間方便來看，請提前告知，我們會依預約順序安排。此物件不收仲介費，也不會要求先匯款，請您安心。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 417}
+{"id": "tw-0208", "turns": ["恭喜您！您參加的台灣Pay信用卡滿額抽獎活動結果已公佈，請至官方網站查看中獎名單及領獎說明。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 421}
+{"id": "tw-0209", "turns": ["我和家人計畫在台灣結婚，目前在準備相關事務，若有需要資金協助，我會盡快告知你。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 422}
+{"id": "tw-0210", "turns": ["如果我遇到困難，會第一時間跟你說，謝謝你一直以來的支持與理解。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 426}
+{"id": "tw-0211", "turns": ["我爸爸最近身體不太好，醫療費用不少，感謝你的關心與支持。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 428}
+{"id": "tw-0212", "turns": ["爸媽，我人在外地出差，手機有點問題，謝謝你平時的照顧，我會盡快聯絡你。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 429}
+{"id": "tw-0213", "turns": ["你願意和我一起規劃未來嗎？我們可以討論怎麼一起存錢買房買車，努力實現夢想。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 430}
+{"id": "tw-0214", "turns": ["您好，我們將於近期舉辦平安法會，歡迎信眾報名參加，祝福身心健康。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 433}
+{"id": "tw-0215", "turns": ["您好，您符合新手媽媽補助資格，請至官方網站申請並填寫資料，我們將協助您完成補助。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 436}
+{"id": "tw-0216", "turns": ["我們是親子攝影團隊，提供專業拍攝服務，有免費活動可報名，歡迎聯絡預約。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 437}
+{"id": "tw-0217", "turns": ["媽咪您好，我們提供嬰兒用品試用活動，歡迎前往官方網站了解更多資訊。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 438}
+{"id": "tw-0218", "turns": ["您好，這裡是Garena客服，提醒您帳號安全，請勿向他人透露密碼或點數序號。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 439}
+{"id": "tw-0219", "turns": ["苗栗老梅乾特惠活動，歡迎至指定通路購買，數量有限，售完為止。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 443}
+{"id": "tw-0220", "turns": ["您好，我是阿肥區長，感謝大家持續支持社區建設。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 446}
+{"id": "tw-0221", "turns": ["您好，我們持續努力服務民眾，感謝您的理解與支持"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 448}
+{"id": "tw-0222", "turns": ["我是○○議員，歡迎您參與公共事務，一起為地方努力。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 449}
+{"id": "tw-0223", "turns": ["虛擬貨幣是一種高風險的投資工具，建議大家在參與前多了解市況與風險管理方式。想進一步認識比特幣與以太坊的朋友，歡迎加入我們的交流社群！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 451}
+{"id": "tw-0224", "turns": ["根據近期消息，某些區塊鏈平台將推出新功能，建議關注官方公告並保持理性評估。投資前應做足功課，避免受到未經證實的訊息影響"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 452}
+{"id": "tw-0225", "turns": ["您好，我們是社區公告管理系統。提醒您近期有不明簡訊騷擾案件，請勿點擊來路不明的連結，如收到可疑訊息，請向165反詐騙專線查證。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 453}
+{"id": "tw-0226", "turns": ["近日部分用戶收到假冒客服的來電與簡訊，請保持警覺，不主動提供個人資料與OTP驗證碼，避免帳號遭盜用。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 456}
+{"id": "tw-0227", "turns": ["台灣電信業者提醒您，若收到不明來源簡訊或通話要求操作ATM、掃描QR碼、轉帳等，請立即掛斷並撥165查詢。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 459}
+{"id": "tw-0228", "turns": ["近期有假冒親友或客服的訊息流傳，請您務必保持警覺。若對方要求金錢、轉帳或點擊連結，請先核實身分。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 460}
+{"id": "tw-0229", "turns": ["【系統提醒】有不肖人士冒用官方名義寄送簡訊及連結，請您僅使用官方App或網站查詢訂單、物流與繳費資訊。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 462}
+{"id": "tw-0230", "turns": ["提醒您注意：電商平台出貨通知、補助金查詢等服務不會要求登入陌生連結或提供帳號密碼。請提高警覺，以免受騙。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 463}
+{"id": "tw-0231", "turns": ["您好，近期詐騙手法包括假冒選舉查詢、投票通知與補助金申請，務必透過官方網站查證，勿提供身份證字號與帳戶資訊。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 464}
+{"id": "tw-0232", "turns": ["感謝您使用本系統，提醒您：任何補助金發放將透過官方流程，不會主動要求您點擊連結或輸入個資。若有疑問請聯繫165"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 465}
+{"id": "tw-0233", "turns": ["如您收到以獲獎、補助為由要求「回電或提供個資」的訊息，請勿回應。政府不會主動透過簡訊辦理金錢發放事宜"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 467}
+{"id": "tw-0234", "turns": ["【官方提醒】詐騙集團常利用假網站誘導輸入銀行帳號與驗證碼，請民眾避免透過連結進入網站，僅信任gov.tw及政府單位官網"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 468}
+{"id": "tw-0235", "turns": ["你的笑容是我每天最期待的風景，就算世界吵鬧，只要想到你，心就靜了下來。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 473}
+{"id": "tw-0236", "turns": ["我不是每天都浪漫，但每天都想著你，這種習慣，比任何情話都還要真實。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 474}
+{"id": "tw-0237", "turns": ["每次見到你，心跳還是會加速，像第一次心動那樣，一點都沒變。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 476}
+{"id": "tw-0238", "turns": ["你的存在讓平凡的日子也閃閃發光，我好像越來越離不開你了。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 477}
+{"id": "tw-0239", "turns": ["今天外面天氣還不錯，有空我們一起去散散步，順便聊聊最近的生活怎麼樣？"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 480}
+{"id": "tw-0240", "turns": ["昨天看了那部電影，感覺還挺有意思的，下次有機會一起去看吧。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 481}
+{"id": "tw-0241", "turns": ["你最近工作忙嗎？要記得多休息，不要太累了，身體最重要。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 482}
+{"id": "tw-0242", "turns": ["明天有空嗎？我們可以約個時間一起去喝咖啡，聊聊近況。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 485}
+{"id": "tw-0243", "turns": ["最近天氣變化大，記得多穿點衣服，別感冒了，身體健康才是第一。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 486}
+{"id": "tw-0244", "turns": ["這週末想去郊外走走，你有興趣一起去嗎？呼吸新鮮空氣對身體很好。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 487}
+{"id": "tw-0245", "turns": ["聽說你在準備考試，加油哦！有需要幫忙複習的話隨時找我。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 488}
+{"id": "tw-0246", "turns": ["最近在學習新的興趣，希望有機會跟你分享，也想聽聽你的想法"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 491}
+{"id": "tw-0247", "turns": ["今天工作挺忙的，不過晚上還是想抽空跟你聊聊，聽聽你最近的生活，有什麼新鮮事都跟我分享吧！"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 492}
+{"id": "tw-0248", "turns": ["上次你提到的那本書我找到了，還沒開始看，但封面很吸引人，等我看完可以借給你，咱們一起討論故事情節。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 495}
+{"id": "tw-0249", "turns": ["你最近有沒有什麼好看的影集推薦？我最近想找點輕鬆的東西看，工作累了需要放鬆一下。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 496}
+{"id": "tw-0250", "turns": ["週末有空嗎？想約你一起去公園散步或喝杯咖啡，難得放假，不想一直宅在家裡。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 497}
+{"id": "tw-0251", "turns": ["工作壓力大時，別忘了適時放鬆一下，哪怕只是散散步或聽聽音樂，都能讓心情好起來。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 500}
+{"id": "tw-0252", "turns": ["有時候覺得朋友真的很重要，無論生活多忙碌，只要能找時間聊聊天，就覺得一切都沒那麼累。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 503}
+{"id": "tw-0253", "turns": ["你上次提到想學畫畫，有找到好的線上課程或老師嗎？我也想一起學，說不定我們可以互相切磋。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 504}
+{"id": "tw-0254", "turns": ["前幾天去爬山，風景很美，空氣也很新鮮，有空我們可以安排一次小旅行，放鬆心情順便運動一下。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 505}
+{"id": "tw-0255", "turns": ["家裡的老照片翻出來看，回憶好多，有空整理一下給你看，聊聊過去那些有趣的事情，懷念時光。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 510}
+{"id": "tw-0256", "turns": ["公司官網：https://www.abc-corp.com 歡迎參考"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 511}
+{"id": "tw-0257", "turns": ["會議連結：https://meet.google.com/xyz"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 512}
+{"id": "tw-0258", "turns": ["報名表單：https://forms.gle/abc123xyz"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 518}
+{"id": "tw-0259", "turns": ["使用說明書下載：https://download.company.com/guide.pdf"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 521}
+{"id": "tw-0260", "turns": ["訂單查詢：https://shop.abc.com/order"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 522}
+{"id": "tw-0261", "turns": ["官方部落格：https://blog.company.tw"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 523}
+{"id": "tw-0262", "turns": ["保固登錄：https://warranty.brand.com/login"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 524}
+{"id": "tw-0263", "turns": ["活動報名系統：https://event.meetup.com/xyz"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 528}
+{"id": "tw-0264", "turns": ["聯絡我們：https://abc-corp.com/contact"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 530}
+{"id": "tw-0265", "turns": ["本案預算為 120000 元，請提供報價單。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 531}
+{"id": "tw-0266", "turns": ["租金為 150000 元／月，含管理費與清潔費。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 532}
+{"id": "tw-0267", "turns": ["廣告投放預算約 180000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 536}
+{"id": "tw-0268", "turns": ["裝潢費預估為 350000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 539}
+{"id": "tw-0269", "turns": ["近三月平均營業額為 420000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 544}
+{"id": "tw-0270", "turns": ["總價 160000 元，分三期付款。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 545}
+{"id": "tw-0271", "turns": ["承租辦公室月租 210000 元，含家具與水電。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 546}
+{"id": "tw-0272", "turns": ["教學設備採購金額為 330000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 548}
+{"id": "tw-0273", "turns": ["場地建置費約 190000 元，請確認。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 549}
+{"id": "tw-0274", "turns": ["我們的募資目標為 500000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 550}
+{"id": "tw-0275", "turns": ["該系統維運年費為 220000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 552}
+{"id": "tw-0276", "turns": ["預計投入成本 450000 元進行改善計畫。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 554}
+{"id": "tw-0277", "turns": ["此筆付款為 275000 元，轉帳憑證如附。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 556}
+{"id": "tw-0278", "turns": ["成本結構中，機器維修費為 180000 元。"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 559}
+{"id": "tw-0279", "turns": ["這家公司的年收入超過了500,000元的利潤"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 563}
+{"id": "tw-0280", "turns": ["這場展覽的門票收入達到500,000元"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 564}
+{"id": "tw-0281", "turns": ["這場比賽持續了2小時45分鐘"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 566}
+{"id": "tw-0282", "turns": ["這本書的全球銷量超過了200,000本"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 568}
+{"id": "tw-0283", "turns": ["這座博物館去年接待了180,000名遊客"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 573}
+{"id": "tw-0284", "turns": ["這場音樂節吸引了120,000名觀眾參加"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 576}
+{"id": "tw-0285", "turns": ["這家公司的員工總數超過了100,000人"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 580}
+{"id": "tw-0286", "turns": ["這座城市的綠地面積達到300,000平方公尺"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 582}
+{"id": "tw-0287", "turns": ["這款遊戲的註冊用戶超過了5,000,000人"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 583}
+{"id": "tw-0288", "turns": ["這個網站的月訪問量達到3,000,000次"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 589}
+{"id": "tw-0289", "turns": ["這座橋樑的建造成本超過了5,000,000元"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 590}
+{"id": "tw-0290", "turns": ["這條高速公路的總長度達到150,000公尺"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 591}
+{"id": "tw-0291", "turns": ["這款手機應用程式的下載量突破了1,000,000次"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 593}
+{"id": "tw-0292", "turns": ["這家電商平台的年度交易額突破20,000,000元"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 594}
+{"id": "tw-0293", "turns": ["課程的學費是每年12,000元"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 595}
+{"id": "tw-0294", "turns": ["請轉帳至 700-1234-5678"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 596}
+{"id": "tw-0295", "turns": ["這場線上直播吸引了400,000人同時觀看"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 597}
+{"id": "tw-0296", "turns": ["公司的股票市值達到10,000,000元"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 602}
+{"id": "tw-0297", "turns": ["這場音樂會吸引了8000名觀眾"], "is_scam": false, "language": "zh-TW", "hard_negative": true, "source": "hf_scam_detector", "cluster": 603}
+{"id": "tw-0298", "turns": ["📣【PChome提醒】您尚未完成付款，訂單總額 19,027 元，請於 3 小時內完成繳費避免帳號停用！👉 https://pchome-deal.com"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 615}
+{"id": "tw-0299", "turns": ["【shopee活動】您獲得神秘箱資格，僅需 NT$11,647 即可獲得價值10萬商品！限時限量領取：https://tw-lvshop.club"], "is_scam": true, "language": "zh-TW", "hard_negative": false, "source": "hf_scam_detector", "cluster": 622}
