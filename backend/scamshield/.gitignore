@@ -1,0 +1,12 @@
+venv/
+artifacts/
+__pycache__/
+.gradio/
+# rebuilt by prepare_data.py from ../data
+data/train.jsonl
+data/val.jsonl
+data/test.jsonl
+data/rag_docs/
+# intermediate model output of generate_data.py
+data/gen/raw.jsonl
+data/gen/raw_annot.jsonl
