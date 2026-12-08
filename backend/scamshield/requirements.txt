@@ -14,3 +14,12 @@ gradio>=5.0
 opencc-python-reimplemented>=0.1.7
 scipy>=1.10
 faster-whisper>=1.1
+# v3 data pipeline
+pandas>=2.0
+# api_server.py (backend for the frontend)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+websockets>=12
+# make_accent_calls.py only (optional)
+edge-tts>=7.0
