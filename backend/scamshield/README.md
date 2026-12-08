@@ -98,7 +98,7 @@ written by Qwen2.5-7B-Instruct and have **not been fully checked by a person**. 
 do not open them.
 
 ## External datasets (v3, not in git)
-Put them in `../../external_datasets/` (next to the repo), or change the paths in `build_external.py`.
+Put them in an `external_datasets/` folder next to this `scamshield/` folder (the scripts read `../external_datasets/`, i.e. `backend/external_datasets/`), or change `ROOT` in `build_external.py`. Do not commit them.
 
 | Dataset | Use | License |
 |---|---|---|
