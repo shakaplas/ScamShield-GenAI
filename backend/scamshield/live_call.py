@@ -34,7 +34,7 @@ from pathlib import Path
 
 import numpy as np
 
-from common import ADAPTER_DIR, build_messages, generate, hardware_profile, load_quantized_base, load_tokenizer, parse_output
+from common import DEMO_ADAPTER, build_messages, generate, hardware_profile, load_quantized_base, load_tokenizer, parse_output
 
 SR = 16000
 FRAME = 480                    # 30 ms
@@ -565,7 +565,7 @@ def run_ui(mon, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adapter", default=str(ADAPTER_DIR))
+    ap.add_argument("--adapter", default=str(DEMO_ADAPTER))
     ap.add_argument("--whisper", default="large-v3-turbo", help="faster-whisper model size")
     ap.add_argument("--language", default=None, help="force a language (zh, en); default: detect per sentence")
     ap.add_argument("--cli", action="store_true", help="terminal mode instead of the web page")

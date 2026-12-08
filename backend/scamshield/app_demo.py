@@ -7,7 +7,7 @@ import argparse
 import json
 
 from common import (
-    ADAPTER_DIR, Retriever, build_messages, generate, hardware_profile,
+    DEMO_ADAPTER, Retriever, build_messages, generate, hardware_profile,
     load_quantized_base, load_tokenizer, parse_output,
 )
 
@@ -26,10 +26,10 @@ EXAMPLES = [
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adapter", default=str(ADAPTER_DIR))
+    ap.add_argument("--adapter", default=str(DEMO_ADAPTER))
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=7860)
-    ap.add_argument("--rag-k", type=int, default=2, help="0 = no retrieval (better scam/legit accuracy in our tests)")
+    ap.add_argument("--rag-k", type=int, default=0, help="passages to retrieve; 0 = none (better scam/legit accuracy in our tests)")
     args = ap.parse_args()
 
     import gradio as gr

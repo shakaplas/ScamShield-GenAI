@@ -25,6 +25,7 @@ DATA_DIR = Path("data")
 RAG_DOCS_DIR = DATA_DIR / "rag_docs"
 ARTIFACTS = Path("artifacts")
 ADAPTER_DIR = ARTIFACTS / "qwen25_7b_scamshield_qlora"
+DEMO_ADAPTER = ARTIFACTS / "qwen25_7b_scamshield_qlora_v3"  # used by app_demo.py and live_call.py (see RESULTS.md)
 RAG_INDEX_PATH = ARTIFACTS / "rag_index" / "taiwan_165.faiss"
 RAG_CHUNKS_PATH = ARTIFACTS / "rag_index" / "chunks.json"
 
@@ -33,6 +34,21 @@ PROMPT_VERSION = "v3-copilot"
 # Keep prompts bounded so the answer is never truncated away during training.
 MAX_MESSAGE_CHARS = 1500
 MAX_CONTEXT_CHARS = 1000
+
+# Fixed category set (v3). The team's 8 come first. Tell the data teammate before changing it.
+SCAM_CATEGORIES = [
+    "Bank_OTP_Isolation", "Customs_Parcel_Phishing", "Ecommerce_ATM_Setup",
+    "NHI_Hospital_Transfer", "NIA_ARC_Violation",
+    "Account_Phishing", "Fake_Government_Subsidy", "Government_Impersonation",
+    "Investment_Scam", "Job_Scam", "LINE_Friend_Hijack", "Romance_Scam",
+    "Prize_Lottery_Scam", "Tech_Support_Scam", "Kidnapping_Ransom_Scam", "Other_Scam",
+]
+LEGIT_CATEGORIES = [
+    "Legitimate_Bank_Alert", "Legitimate_University_ARC", "Legitimate_Convenience_Pickup",
+    "Legitimate_Government_Notice", "Legitimate_Order_Shipping", "Legitimate_Service_Call",
+    "Legitimate_Other",
+]
+CATEGORIES = SCAM_CATEGORIES + LEGIT_CATEGORIES
 
 OUTPUT_KEYS = ["is_scam", "risk_score", "category", "psychological_tactics", "cited_rule", "safe_replies"]
 

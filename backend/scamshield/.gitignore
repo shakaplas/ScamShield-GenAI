@@ -10,3 +10,10 @@ data/rag_docs/
 # intermediate model output of generate_data.py
 data/gen/raw.jsonl
 data/gen/raw_annot.jsonl
+# v3: built from external datasets (not redistributed, see README), intermediate files, logs
+data/ext/
+data/v3/contrastive_raw.jsonl
+data/v3/contrastive_rejected.jsonl
+data/v3/mix_train.jsonl
+data/v3/mix_val.jsonl
+log_*.txt
